@@ -1,0 +1,6 @@
+{
+  "name": "CoolCraft HVAC",
+  "description": "Book residential and commercial air conditioner servicing, gas refilling, repairs, and annual maintenance plans online.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
