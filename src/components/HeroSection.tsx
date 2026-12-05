@@ -107,7 +107,7 @@ export function HeroSection({
   return (
     <section
       id="top"
-      className="bg-[#0B1324] text-white border-b border-slate-800/80 relative overflow-hidden"
+      className="bg-[#0B1324] text-white relative overflow-hidden"
       style={{
         backgroundImage:
           'radial-gradient(circle at 82% 18%, rgba(56, 189, 248, 0.11), transparent 45%)',
@@ -402,7 +402,7 @@ export function HeroSection({
           </div>
         </div>
 
-        <div className="relative mt-6 border-t border-slate-800/80 pt-6 pb-3 px-2.5 sm:px-4 rounded-2xl overflow-hidden bg-[#091121]/65">
+        <div className="relative mt-6 border-t border-sky-400/15 pt-6 pb-4 px-2.5 sm:px-4 rounded-2xl overflow-hidden bg-[#0B162C]/70 shadow-[0_10px_36px_rgba(14,165,233,0.12)]">
           <MetricsPipeBackdrop />
 
           <div className="relative z-10 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">

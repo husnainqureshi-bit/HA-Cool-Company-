@@ -13,7 +13,7 @@ interface FooterProps {
 
 export function Footer({ copy, navCopy, onNavigateTarget, onBookNowClick }: FooterProps) {
   return (
-    <footer className="bg-[#0B1324] text-slate-300 border-t border-slate-800/80">
+    <footer className="bg-[#091122] text-slate-300 border-t border-sky-400/15">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-slate-800">
           <div className="md:col-span-4">

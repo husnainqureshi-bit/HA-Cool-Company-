@@ -19,6 +19,7 @@ import { RateListSection } from './components/RateListSection';
 import { MaintenancePlansSection } from './components/MaintenancePlansSection';
 import { FoundersDetailsPanel, FoundersPortraitPair } from './components/OwnerSection';
 import { PinnedReviewsSection } from './components/PinnedReviewsSection';
+import { WorkspaceWaterBackdrop } from './components/WorkspaceWaterBackdrop';
 import { BookingSection } from './components/BookingSection';
 import { Footer } from './components/Footer';
 import { WhatsAppIcon } from './components/WhatsAppIcon';
@@ -106,7 +107,7 @@ export default function App() {
   return (
     <div
       dir={isRtl ? 'rtl' : 'ltr'}
-      className="min-h-screen flex flex-col bg-[#F4F7FB] text-slate-900 overflow-x-hidden"
+      className="min-h-screen flex flex-col bg-[#0B1324] text-white overflow-x-hidden"
     >
       <AnimatePresence mode="wait">
         {showDisclaimer && (
@@ -146,185 +147,201 @@ export default function App() {
           onCheckRatesClick={() => openAndScrollTo('rates')}
         />
 
-        <section id="workspace" className="py-8 sm:py-12 bg-[#F4F7FB]">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-10">
-            {/* Upper: Clean Side-by-Side Medium Portraits (Husnain & Aleesh Khan) */}
-            <FoundersPortraitPair
-              copy={copy.owner}
-              onBookClick={() => openAndScrollTo('booking')}
-            />
+          <section id="workspace" className="relative py-8 sm:py-12 bg-[#0B1324] text-white overflow-hidden">
+            <WorkspaceWaterBackdrop />
 
-            {/* Top 3 Pinned Customer Reviews (Karachi) */}
-            <PinnedReviewsSection language={language} />
+            <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 space-y-10">
+              {/* Upper: Clean Side-by-Side Medium Portraits (Husnain & Aleesh Khan) */}
+              <FoundersPortraitPair
+                copy={copy.owner}
+                onBookClick={() => openAndScrollTo('booking')}
+              />
 
-            {/* Lower (Last Mein): Vertical Line Folder Stack */}
-            <div className="max-w-4xl mx-auto pt-4 border-t border-slate-200/80">
-              <div className="mb-4">
-                <p className="text-xs font-semibold text-sky-700">{copy.hub.kicker}</p>
-              </div>
+              {/* Top 3 Pinned Customer Reviews (Karachi) */}
+              <PinnedReviewsSection language={language} />
 
-              <div
-                className={`relative flex flex-col space-y-3 ${
-                  isRtl
-                    ? 'border-r-2 border-sky-500/35 pr-5 sm:pr-7'
-                    : 'border-l-2 border-sky-500/35 pl-5 sm:pl-7'
-                }`}
-              >
-                {verticalFolders.map((item, idx) => {
-                  const Icon = item.icon;
-                  const isOpen = openFolder === item.id;
+              {/* Lower (Last Mein): Connected Vertical Line Folder Stack */}
+              <div className="max-w-4xl mx-auto pt-6 border-t border-sky-400/15">
+                <div className="mb-4">
+                  <p className="text-xs font-semibold text-sky-300">{copy.hub.kicker}</p>
+                </div>
 
-                  return (
-                    <motion.div
-                      key={item.id}
-                      id={`folder-${item.id}`}
-                      initial={{ opacity: 0, y: 8 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, amount: 0.15 }}
-                      transition={{ duration: 0.25, delay: idx * 0.04 }}
-                      className="relative scroll-mt-20"
-                    >
-                      {/* Vertical track node marker */}
-                      <span
-                        aria-hidden="true"
-                        className={`absolute top-5 w-3 h-3 rounded-full border-2 transition-colors ${
-                          isRtl ? '-right-[27px] sm:-right-[35px]' : '-left-[27px] sm:-left-[35px]'
-                        } ${
-                          isOpen
-                            ? 'bg-sky-500 border-white shadow-[0_0_0_4px_rgba(14,165,233,0.18)]'
-                            : 'bg-white border-sky-500/60'
-                        }`}
-                      />
+                <div
+                  className={`relative flex flex-col space-y-3 ${
+                    isRtl
+                      ? 'border-r-2 border-sky-400/35 pr-5 sm:pr-7'
+                      : 'border-l-2 border-sky-400/35 pl-5 sm:pl-7'
+                  }`}
+                >
+                  {/* Animated Water-Light Pulse Traveling Down the Vertical Rail */}
+                  <motion.span
+                    aria-hidden="true"
+                    animate={{ top: ['-10%', '100%'], opacity: [0, 0.9, 0.9, 0] }}
+                    transition={{ duration: 4.5, repeat: Infinity, ease: 'linear' }}
+                    className={`absolute w-[3px] h-16 rounded-full bg-gradient-to-b from-transparent via-sky-300 to-cyan-100 shadow-[0_0_12px_rgba(56,189,248,0.8)] pointer-events-none ${
+                      isRtl ? '-right-[2.5px]' : '-left-[2.5px]'
+                    }`}
+                  />
 
-                      <button
-                        type="button"
-                        aria-expanded={isOpen}
-                        onClick={() => {
-                          playSwitchSound();
-                          setOpenFolder((prev) => (prev === item.id ? null : item.id));
-                        }}
-                        className={`w-full flex items-center justify-between gap-3 px-4 sm:px-5 py-3.5 sm:py-4 rounded-xl border transition-all cursor-pointer ${
-                          isOpen
-                            ? 'bg-[#0B1324] text-white border-[#0B1324] shadow-md'
-                            : 'bg-white hover:bg-sky-50/60 text-slate-900 border-slate-200/90 hover:border-sky-300 shadow-xs'
-                        }`}
+                  {verticalFolders.map((item, idx) => {
+                    const Icon = item.icon;
+                    const isOpen = openFolder === item.id;
+
+                    return (
+                      <motion.div
+                        key={item.id}
+                        id={`folder-${item.id}`}
+                        initial={{ opacity: 0, y: 8 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 0.15 }}
+                        transition={{ duration: 0.25, delay: idx * 0.04 }}
+                        className="relative scroll-mt-20"
                       >
-                        <div className="flex items-center gap-3 min-w-0">
-                          {item.id === 'partners' ? (
-                            <span className="inline-flex -space-x-1.5 shrink-0" aria-hidden="true">
-                              <img
-                                src="/assets/brand/founder-portrait.jpg"
-                                alt=""
-                                loading="eager"
-                                decoding="async"
-                                referrerPolicy="no-referrer"
-                                className="w-6 h-6 rounded-full object-cover object-top ring-1 ring-white"
-                              />
-                              <img
-                                src="/assets/brand/partner-portrait.jpg"
-                                alt=""
-                                loading="eager"
-                                decoding="async"
-                                referrerPolicy="no-referrer"
-                                className="w-6 h-6 rounded-full object-cover object-top ring-1 ring-white"
-                              />
-                            </span>
-                          ) : (
-                            <span
-                              className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
-                                isOpen
-                                  ? 'bg-sky-500/20 text-sky-300'
-                                  : 'bg-slate-100 text-sky-700'
-                              }`}
-                            >
-                              <Icon className="w-4 h-4" />
-                            </span>
-                          )}
-                          <span className="font-display text-sm sm:text-base font-semibold truncate">
-                            {item.label}
-                          </span>
-                        </div>
-
-                        <ChevronDown
-                          className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
-                            isOpen ? 'rotate-180 text-sky-300' : 'text-slate-400'
+                        {/* Vertical track node marker */}
+                        <span
+                          aria-hidden="true"
+                          className={`absolute top-5 w-3 h-3 rounded-full border-2 transition-colors ${
+                            isRtl ? '-right-[27px] sm:-right-[35px]' : '-left-[27px] sm:-left-[35px]'
+                          } ${
+                            isOpen
+                              ? 'bg-sky-400 border-white shadow-[0_0_0_4px_rgba(56,189,248,0.28)]'
+                              : 'bg-[#0E1E3B] border-sky-400/75'
                           }`}
                         />
-                      </button>
 
-                      <AnimatePresence initial={false}>
-                        {isOpen && (
-                          <motion.div
-                            initial={{ opacity: 0, height: 0 }}
-                            animate={{ opacity: 1, height: 'auto' }}
-                            exit={{ opacity: 0, height: 0 }}
-                            transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-                            className="overflow-hidden"
-                          >
-                            <div className="pt-3 pb-2">
-                              {item.id === 'partners' && (
-                                <FoundersDetailsPanel
-                                  copy={copy.owner}
-                                  onBookClick={() => openAndScrollTo('booking')}
+                        <button
+                          type="button"
+                          aria-expanded={isOpen}
+                          onClick={() => {
+                            playSwitchSound();
+                            setOpenFolder((prev) => (prev === item.id ? null : item.id));
+                          }}
+                          className={`w-full flex items-center justify-between gap-3 px-4 sm:px-5 py-3.5 sm:py-4 rounded-xl border transition-all cursor-pointer backdrop-blur-md ${
+                            isOpen
+                              ? 'bg-gradient-to-r from-[#122B54] to-[#0E2144] text-white border-sky-400/65 shadow-[0_0_26px_rgba(56,189,248,0.22)]'
+                              : 'bg-[#0F1F3E]/82 hover:bg-[#132952]/90 text-white border-sky-400/25 hover:border-sky-300/50 shadow-xs'
+                          }`}
+                        >
+                          <div className="flex items-center gap-3 min-w-0">
+                            {item.id === 'partners' ? (
+                              <span className="inline-flex -space-x-1.5 shrink-0" aria-hidden="true">
+                                <img
+                                  src="/assets/brand/founder-portrait.jpg"
+                                  alt=""
+                                  loading="eager"
+                                  decoding="async"
+                                  referrerPolicy="no-referrer"
+                                  className="w-6 h-6 rounded-full object-cover object-top ring-1 ring-sky-300/80"
                                 />
-                              )}
-
-                              {item.id === 'services' && (
-                                <ServicesSection
-                                  language={language}
-                                  copy={copy.services}
-                                  selectedServiceId={selectedServiceId}
-                                  onSelectService={handleSelectService}
+                                <img
+                                  src="/assets/brand/partner-portrait.jpg"
+                                  alt=""
+                                  loading="eager"
+                                  decoding="async"
+                                  referrerPolicy="no-referrer"
+                                  className="w-6 h-6 rounded-full object-cover object-top ring-1 ring-sky-300/80"
                                 />
-                              )}
+                              </span>
+                            ) : (
+                              <span
+                                className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
+                                  isOpen
+                                    ? 'bg-sky-400/25 text-sky-200'
+                                    : 'bg-sky-500/15 text-sky-300'
+                                }`}
+                              >
+                                <Icon className="w-4 h-4" />
+                              </span>
+                            )}
+                            <span className="font-display text-sm sm:text-base font-semibold truncate">
+                              {item.label}
+                            </span>
+                          </div>
 
-                              {item.id === 'rates' && (
-                                <RateListSection language={language} copy={copy.rateList} />
-                              )}
+                          <ChevronDown
+                            className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
+                              isOpen ? 'rotate-180 text-sky-300' : 'text-sky-300/70'
+                            }`}
+                          />
+                        </button>
 
-                              {item.id === 'plans' && (
-                                <div>
-                                  <MaintenancePlansSection
-                                    language={language}
-                                    copy={copy.plans}
-                                    selectedPlanId={selectedPlanId}
-                                    onSelectPlan={handleSelectPlan}
+                        <AnimatePresence initial={false}>
+                          {isOpen && (
+                            <motion.div
+                              initial={{ opacity: 0, height: 0 }}
+                              animate={{ opacity: 1, height: 'auto' }}
+                              exit={{ opacity: 0, height: 0 }}
+                              transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                              className="overflow-hidden"
+                            >
+                              <div className="pt-3 pb-2">
+                                {item.id === 'partners' && (
+                                  <FoundersDetailsPanel
+                                    copy={copy.owner}
+                                    onBookClick={() => openAndScrollTo('booking')}
                                   />
-                                  <CoolingShowcaseSection
-                                    language={language}
-                                    copy={copy.coolingShowcase}
-                                  />
-                                </div>
-                              )}
+                                )}
 
-                              {item.id === 'booking' && (
-                                <div className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-7 shadow-xs">
-                                  <BookingSection
-                                    language={language}
-                                    initialCustomerName={visitorName}
-                                    copy={copy.booking}
-                                    bookingMode={bookingMode}
-                                    selectedServiceId={selectedServiceId}
-                                    selectedPlanId={selectedPlanId}
-                                    onModeChange={setBookingMode}
-                                    onServiceChange={setSelectedServiceId}
-                                    onPlanChange={setSelectedPlanId}
-                                    onCreateBooking={handleCreateBooking}
-                                  />
-                                </div>
-                              )}
-                            </div>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </motion.div>
-                  );
-                })}
+                                {item.id === 'services' && (
+                                  <div className="rounded-2xl bg-[#EEF6FF] border border-sky-300/40 p-4 sm:p-6 text-slate-900 shadow-2xl">
+                                    <ServicesSection
+                                      language={language}
+                                      copy={copy.services}
+                                      selectedServiceId={selectedServiceId}
+                                      onSelectService={handleSelectService}
+                                    />
+                                  </div>
+                                )}
+
+                                {item.id === 'rates' && (
+                                  <div className="rounded-2xl bg-[#EEF6FF] border border-sky-300/40 p-4 sm:p-6 text-slate-900 shadow-2xl">
+                                    <RateListSection language={language} copy={copy.rateList} />
+                                  </div>
+                                )}
+
+                                {item.id === 'plans' && (
+                                  <div className="rounded-2xl bg-[#EEF6FF] border border-sky-300/40 p-4 sm:p-6 text-slate-900 shadow-2xl">
+                                    <MaintenancePlansSection
+                                      language={language}
+                                      copy={copy.plans}
+                                      selectedPlanId={selectedPlanId}
+                                      onSelectPlan={handleSelectPlan}
+                                    />
+                                    <CoolingShowcaseSection
+                                      language={language}
+                                      copy={copy.coolingShowcase}
+                                    />
+                                  </div>
+                                )}
+
+                                {item.id === 'booking' && (
+                                  <div className="bg-[#EEF6FF] rounded-2xl border border-sky-300/40 p-5 sm:p-7 text-slate-900 shadow-2xl">
+                                    <BookingSection
+                                      language={language}
+                                      initialCustomerName={visitorName}
+                                      copy={copy.booking}
+                                      bookingMode={bookingMode}
+                                      selectedServiceId={selectedServiceId}
+                                      selectedPlanId={selectedPlanId}
+                                      onModeChange={setBookingMode}
+                                      onServiceChange={setSelectedServiceId}
+                                      onPlanChange={setSelectedPlanId}
+                                      onCreateBooking={handleCreateBooking}
+                                    />
+                                  </div>
+                                )}
+                              </div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </motion.div>
+                    );
+                  })}
+                </div>
               </div>
             </div>
-          </div>
-        </section>
-      </main>
+          </section>
+        </main>
 
       <Footer
         copy={copy.footer}
