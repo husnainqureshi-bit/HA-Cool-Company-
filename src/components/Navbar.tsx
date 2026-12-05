@@ -3,7 +3,7 @@ import { Menu, X } from 'lucide-react';
 import { BRAND_LOGO_PATH, SiteCopy } from '../data/translations';
 import { playTapSound } from '../utils/soundEffects';
 
-export type NavTarget = 'services' | 'rates' | 'plans' | 'partners' | 'my-bookings';
+export type NavTarget = 'services' | 'rates' | 'plans' | 'partners';
 
 interface NavbarProps {
   copy: SiteCopy['nav'];
@@ -21,7 +21,7 @@ export function Navbar({ copy, onNavigateTarget, onBookNowClick }: NavbarProps) 
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-slate-950/95 backdrop-blur-md border-b border-slate-800 text-white">
+    <header className="sticky top-0 z-40 bg-[#0B1324] border-b border-slate-800/80 text-white">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
         <a
           href="#top"
@@ -31,6 +31,8 @@ export function Navbar({ copy, onNavigateTarget, onBookNowClick }: NavbarProps) 
           <img
             src={BRAND_LOGO_PATH}
             alt="HA Cool logo"
+            loading="eager"
+            decoding="async"
             referrerPolicy="no-referrer"
             className="w-9 h-9 rounded-full object-cover border border-slate-700 shrink-0"
           />
@@ -69,13 +71,6 @@ export function Navbar({ copy, onNavigateTarget, onBookNowClick }: NavbarProps) 
           >
             {copy.about}
           </button>
-          <button
-            type="button"
-            onClick={() => handleLinkClick('my-bookings')}
-            className="hover:text-white hover:underline underline-offset-4 decoration-sky-400 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            {copy.myBookings}
-          </button>
         </nav>
 
         <div className="flex items-center gap-3 shrink-0">
@@ -106,7 +101,7 @@ export function Navbar({ copy, onNavigateTarget, onBookNowClick }: NavbarProps) 
       </div>
 
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-slate-800 bg-slate-950 px-4 py-4 space-y-3">
+        <div className="md:hidden border-t border-slate-800 bg-[#0B1324] px-4 py-4 space-y-3">
           <nav aria-label="Mobile Navigation" className="flex flex-col space-y-1 text-sm font-medium text-slate-200">
             <button
               type="button"
@@ -135,13 +130,6 @@ export function Navbar({ copy, onNavigateTarget, onBookNowClick }: NavbarProps) 
               className="py-2 px-2 rounded-md text-left hover:bg-slate-900 hover:text-white cursor-pointer"
             >
               {copy.about}
-            </button>
-            <button
-              type="button"
-              onClick={() => handleLinkClick('my-bookings')}
-              className="py-2 px-2 rounded-md text-left hover:bg-slate-900 hover:text-white cursor-pointer"
-            >
-              {copy.myBookings}
             </button>
           </nav>
           <button

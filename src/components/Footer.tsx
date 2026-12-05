@@ -8,11 +8,12 @@ interface FooterProps {
   copy: SiteCopy['footer'];
   navCopy: SiteCopy['nav'];
   onNavigateTarget: (target: NavTarget) => void;
+  onBookNowClick: () => void;
 }
 
-export function Footer({ copy, navCopy, onNavigateTarget }: FooterProps) {
+export function Footer({ copy, navCopy, onNavigateTarget, onBookNowClick }: FooterProps) {
   return (
-    <footer className="bg-slate-950 text-slate-300 border-t border-slate-800">
+    <footer className="bg-[#0B1324] text-slate-300 border-t border-slate-800/80">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-slate-800">
           <div className="md:col-span-4">
@@ -24,6 +25,8 @@ export function Footer({ copy, navCopy, onNavigateTarget }: FooterProps) {
               <img
                 src={BRAND_LOGO_PATH}
                 alt="HA Cool Logo"
+                loading="eager"
+                decoding="async"
                 referrerPolicy="no-referrer"
                 className="w-10 h-10 rounded-full object-cover border border-slate-700"
               />
@@ -90,11 +93,11 @@ export function Footer({ copy, navCopy, onNavigateTarget }: FooterProps) {
                   type="button"
                   onClick={() => {
                     playTapSound();
-                    onNavigateTarget('my-bookings');
+                    onBookNowClick();
                   }}
                   className="hover:text-white transition-colors cursor-pointer"
                 >
-                  {navCopy.myBookings}
+                  {navCopy.bookService}
                 </button>
               </li>
             </ul>

@@ -8,15 +8,11 @@ export interface SiteCopy {
     rates: string;
     plans: string;
     about: string;
-    bookOnline: string;
-    myBookings: string;
     bookService: string;
   };
   languageBar: {
     label: string;
     replayIntro: string;
-    soundOn: string;
-    soundOff: string;
   };
   hub: {
     kicker: string;
@@ -28,7 +24,6 @@ export interface SiteCopy {
   };
   bookingDesk: {
     scheduleTab: string;
-    trackTab: string;
   };
   hero: {
     kicker: string;
@@ -146,43 +141,32 @@ export interface SiteCopy {
     partsNote: string;
     confirmedLabel: string;
     confirmedPrefix: string;
+    congratsTitle: string;
+    congratsBody: string;
     refIdLabel: string;
-    viewBookingsBtn: string;
     bookAnotherBtn: string;
     bookedPackageLabel: string;
     equipmentLabel: string;
     serviceAddressLabel: string;
+    complaintSummaryLabel: string;
     payAfterLabel: string;
+    waPopupBadge: string;
+    waPopupTitle: string;
+    waPopupDesc: string;
+    waPreviewLabel: string;
+    waSendBtn: string;
+    waCopyBtn: string;
+    waCopiedBtn: string;
+    waCloseBtn: string;
+    waReopenBtn: string;
     errors: {
       name: string;
       phone: string;
       email: string;
       address: string;
       date: string;
+      notes: string;
     };
-  };
-  myBookings: {
-    heading: string;
-    subtext: string;
-    searchPlaceholder: string;
-    all: string;
-    scheduled: string;
-    completed: string;
-    cancelled: string;
-    noResultsTitle: string;
-    noResultsDesc: string;
-    bookBtn: string;
-    rescheduleBtn: string;
-    cancelBtn: string;
-    newDate: string;
-    newSlot: string;
-    saveSlot: string;
-    dismiss: string;
-    confirmCancelPrompt: string;
-    confirmCancelBtn: string;
-    keepBtn: string;
-    estPrefix: string;
-    notePrefix: string;
   };
   footer: {
     tagline: string;
@@ -204,16 +188,12 @@ export const SITE_COPY: Record<Language, SiteCopy> = {
       services: 'Services',
       rates: 'Gas & Parts',
       plans: 'Plans',
-      about: 'About',
-      bookOnline: 'Book Online',
-      myBookings: 'My Bookings',
+      about: 'Founders',
       bookService: 'Book Service',
     },
     languageBar: {
       label: 'Language:',
       replayIntro: 'Welcome Screen',
-      soundOn: 'Sound Effects: On',
-      soundOff: 'Sound Effects: Off',
     },
     hub: {
       kicker: 'HA Cool Service & Rate Studio',
@@ -224,31 +204,30 @@ export const SITE_COPY: Record<Language, SiteCopy> = {
       partnersTab: 'Founders & Contacts',
     },
     bookingDesk: {
-      scheduleTab: 'Schedule Service Visit',
-      trackTab: 'Track & Manage Bookings',
+      scheduleTab: 'Book Service',
     },
     hero: {
       kicker: 'HA Cool — AC & Refrigerator Regeneration · Pakistan',
       kineticTags: [
-        'Split & DC Inverter AC Jet-Wash · PKR 5,000',
-        'Refrigerator & Deep Freezer Care · PKR 5,000',
-        'Copper Brazing / Taka · PKR 500 per joint',
-        'Original Market Gas Cylinders & Spare Parts',
+        'Air Conditioner & DC Inverter Service',
+        'Refrigerator & Deep Freezer Care',
+        'Copper Brazing, Leak Testing & Gas Refill',
+        'Confirm Latest Market Rates on WhatsApp',
       ],
       headline: 'Luxury-grade air conditioner and refrigerator care on your schedule.',
       subtext:
-        'Book AC & fridge servicing (PKR 5,000), copper brazing (PKR 500/taka), gas refilling, or compressor & gasket replacement across Pakistan with live market transparency.',
+        'Book AC & refrigerator servicing, copper brazing, gas refilling, or compressor & gasket replacement across Pakistan — confirm exact rates directly on WhatsApp.',
       ctaPrimary: 'Schedule a Visit',
       ctaSecondary: 'Check Gas & Part Rates',
       brandsLabel: 'Servicing AC, Refrigerator & Deep Freezer brands across Pakistan',
       imageCaption: 'AC & Refrigerator diagnostics, pressure testing, and clean service guarantee',
       imageSubcaption:
-        'Mon–Sun 08:00 AM to 09:00 PM · Standard Service PKR 5,000 · Brazing PKR 500/joint',
+        'Mon–Sun 08:00 AM to 09:00 PM · Confirm exact rates on WhatsApp 0312-0206065',
       modeCycleBtn: 'Live Cooling Loop',
-      modeUnitsBtn: 'AC & Fridge Reel',
+      modeUnitsBtn: 'AC & Fridge Service Details',
       metrics: [
-        { label: 'Standard Service', value: 'PKR 5,000', detail: 'AC or Refrigerator full check' },
-        { label: 'Brazing / Taka', value: 'PKR 500', detail: 'Per copper weld joint' },
+        { label: 'Air Conditioners', value: 'AC & DC', detail: 'Inverter, Split, Window & Central' },
+        { label: 'Cooling Units', value: 'Fridge', detail: 'Refrigerators & Deep Freezers' },
         { label: 'Arrival Window', value: '45 min', detail: 'Same-day urban dispatch' },
         { label: 'Service Warranty', value: '90 days', detail: 'Workmanship guaranteed' },
       ],
@@ -335,16 +314,16 @@ export const SITE_COPY: Record<Language, SiteCopy> = {
       selectedPlan: 'Plan Selected',
     },
     owner: {
-      kicker: 'Meet the Founders · HA Cool',
-      role: 'Founder & Managing Partner',
-      partnerName: 'Co-Founder',
+      kicker: 'Founders & Direct Desk · HA Cool',
+      role: 'Owner & Managing Partner',
+      partnerName: 'Aleesh Khan',
       partnerRole: 'Operations & Technical Partner',
-      heading: 'Honest diagnostics, clear PKR rates, and reliable work on every visit.',
-      bio: 'We started HA Cool together so families and offices in Pakistan always know exact labor, service (PKR 5,000), brazing (PKR 500/joint), and market part rates upfront. You can even bring your own gas cylinder or buy through us at transparent market pricing.',
+      heading: 'Honest diagnostics, clean workmanship, and confirmed WhatsApp quotes.',
+      bio: 'We founded HA Cool together so families and offices across Pakistan get reliable AC and Refrigerator care with clear inspection before any work begins. You can bring your own refrigerant cylinder or confirm live market part rates directly with us.',
       points: [
         {
-          title: 'Clear Rate Breakdown',
-          detail: 'Service PKR 5,000, brazing PKR 500/taka, and parts quoted before installation.',
+          title: 'Confirmed Before Work',
+          detail: 'Full inspection first, with service and part rates confirmed on WhatsApp before repair.',
         },
         {
           title: 'AC + Refrigerator Experts',
@@ -352,7 +331,7 @@ export const SITE_COPY: Record<Language, SiteCopy> = {
         },
         {
           title: 'Direct WhatsApp Support',
-          detail: 'Confirm live gas or compressor market rates directly with our desk.',
+          detail: 'Confirm today’s gas or compressor market rates directly with our desk.',
         },
       ],
       cta: 'Book With Our Team',
@@ -378,13 +357,13 @@ export const SITE_COPY: Record<Language, SiteCopy> = {
       phone: 'Mobile / WhatsApp Phone',
       email: 'Email Address',
       address: 'Street Address',
-      notes: 'Appliance Brand or Issue Notes (Optional)',
+      notes: 'Full Complaint / Appliance Issue Details',
       notesPlaceholder:
-        'e.g. Dawlance double-door fridge not cooling, or Gree 1.5-ton inverter dripping water.',
+        'Describe the exact problem — e.g. Dawlance double-door fridge not cooling in lower compartment, or Gree 1.5-ton inverter leaking water & showing E6.',
       addressPlaceholder: 'House / Flat No., Street, Sector / Block, City',
-      cancelNote: 'Free cancellation or rescheduling up to 3 hours before arrival.',
-      confirmBtn: 'Confirm Booking',
-      summaryTitle: 'Estimate Summary',
+      cancelNote: 'Final confirmation happens once you send your order message to WhatsApp.',
+      confirmBtn: 'Submit Service Order',
+      summaryTitle: 'Order Estimate Summary',
       systemTypeLabel: 'Appliance',
       unitCountLabel: 'Unit Count',
       brazingRowLabel: 'Brazing / Taka',
@@ -395,46 +374,36 @@ export const SITE_COPY: Record<Language, SiteCopy> = {
       paymentNote: 'Cash / EasyPaisa / Bank after service',
       partsNote:
         'Refrigerant gas, compressors, chambers, or gaskets vary with daily market rates and are confirmed before replacement.',
-      confirmedLabel: 'Appointment Confirmed',
-      confirmedPrefix: 'Technician visit scheduled for',
-      refIdLabel: 'Reference ID:',
-      viewBookingsBtn: 'View in My Bookings',
-      bookAnotherBtn: 'Book Another Appliance',
-      bookedPackageLabel: 'Booked Package',
+      confirmedLabel: 'Order Submitted Successfully',
+      confirmedPrefix: 'Preferred service date:',
+      congratsTitle: 'Congratulations! Your request has been submitted.',
+      congratsBody:
+        'A dedicated HA Cool AC & Refrigerator technician has been assigned for your service and will contact you shortly.',
+      refIdLabel: 'Order Ref ID:',
+      bookAnotherBtn: 'Place Another Order',
+      bookedPackageLabel: 'Booked Service / Plan',
       equipmentLabel: 'Appliance Details',
       serviceAddressLabel: 'Service Address',
+      complaintSummaryLabel: 'Complaint Details',
       payAfterLabel: 'Estimated Total (Pay After Service)',
+      waPopupBadge: 'Mandatory Step to Confirm',
+      waPopupTitle: 'Send Your Order on WhatsApp to Confirm',
+      waPopupDesc:
+        'Please send your order & complaint details to Admin WhatsApp (0312-0206065). Without sending this message on WhatsApp, your booking will not be confirmed.',
+      waPreviewLabel: 'Formatted WhatsApp Order Message',
+      waSendBtn: 'Send Order to WhatsApp (0312-0206065)',
+      waCopyBtn: 'Copy Text',
+      waCopiedBtn: 'Copied!',
+      waCloseBtn: 'Close',
+      waReopenBtn: 'Send Order to WhatsApp (Required)',
       errors: {
         name: 'Please enter your full name.',
         phone: 'Enter a valid mobile number (8–15 digits).',
-        email: 'Enter a valid email address for booking confirmation.',
+        email: 'Enter a valid email address for order confirmation.',
         address: 'Please enter the full street address and house/flat number.',
         date: 'Select today or a future service date.',
+        notes: 'Please describe your AC or refrigerator complaint (at least 5 characters).',
       },
-    },
-    myBookings: {
-      heading: 'Track & manage bookings',
-      subtext:
-        'Search by reference ID, customer name, or phone number to reschedule a technician slot or cancel an upcoming visit.',
-      searchPlaceholder: 'Search ID, name, or phone...',
-      all: 'All',
-      scheduled: 'Scheduled',
-      completed: 'Completed',
-      cancelled: 'Cancelled',
-      noResultsTitle: 'No matching appointments found',
-      noResultsDesc: 'Try clearing your search filter or schedule a new AC/Refrigerator visit.',
-      bookBtn: 'Book a Service Visit',
-      rescheduleBtn: 'Reschedule',
-      cancelBtn: 'Cancel',
-      newDate: 'New Date',
-      newSlot: 'New Arrival Slot',
-      saveSlot: 'Save New Slot',
-      dismiss: 'Dismiss',
-      confirmCancelPrompt: 'Cancel this appointment? You can book a new visit anytime.',
-      confirmCancelBtn: 'Confirm Cancellation',
-      keepBtn: 'Keep Booking',
-      estPrefix: 'Est.',
-      notePrefix: 'Note:',
     },
     footer: {
       tagline:
@@ -443,11 +412,11 @@ export const SITE_COPY: Record<Language, SiteCopy> = {
       deskHeading: 'Dispatch & WhatsApp',
       cities: 'Cities: Lahore, Karachi, Islamabad & Rawalpindi',
       hours: 'Schedule: Mon–Sun, 08:00 AM – 09:00 PM',
-      hotline: 'Husnain: 0312-0206065 / 0312-2115046 · Partner: +92 327 3713758',
+      hotline: 'Husnain: 0312-0206065 / 0312-2115046 · Aleesh Khan: +92 327 3713758',
       whatsappLabel: 'Message on WhatsApp for Live Market Rates',
       support: 'Support: dispatch@hacool.pk',
-      copyright: '© 2026 HA Cool AC & Refrigerator Services · Husnain & Partner',
-      warrantyTag: 'Service PKR 5,000 · Brazing PKR 500/taka · 90-Day Warranty',
+      copyright: '© 2026 HA Cool AC & Refrigerator Services · Husnain & Aleesh Khan',
+      warrantyTag: 'AC & Refrigerator Specialist · 90-Day Workmanship Warranty',
     },
   },
 
@@ -456,16 +425,12 @@ export const SITE_COPY: Record<Language, SiteCopy> = {
       services: 'Services',
       rates: 'Gas & Parts Rates',
       plans: 'Plans',
-      about: 'About',
-      bookOnline: 'Book Karein',
-      myBookings: 'Meri Bookings',
+      about: 'Founders',
       bookService: 'Service Book Karein',
     },
     languageBar: {
       label: 'Zaban:',
       replayIntro: 'Welcome Screen',
-      soundOn: 'Sound Effects: On',
-      soundOff: 'Sound Effects: Off',
     },
     hub: {
       kicker: 'HA Cool Service & Rate Studio',
@@ -473,34 +438,33 @@ export const SITE_COPY: Record<Language, SiteCopy> = {
       servicesTab: 'AC & Fridge Services',
       ratesTab: 'Gas & Parts Rates',
       plansTab: 'Plans, Cycle & Schedule',
-      partnersTab: 'Owners & WhatsApp',
+      partnersTab: 'Founders & Contacts',
     },
     bookingDesk: {
       scheduleTab: 'Service Book Karein',
-      trackTab: 'Meri Bookings Track Karein',
     },
     hero: {
       kicker: 'HA Cool — AC aur Refrigerator Regeneration · Pakistan',
       kineticTags: [
-        'Split & Inverter AC Jet-Wash · PKR 5,000',
-        'Refrigerator & Deep Freezer Service · PKR 5,000',
-        'Aik Taka Brazing · PKR 500 / Joint',
-        'Original Market Gas Cylinders & Spare Parts',
+        'Air Conditioner aur DC Inverter Service',
+        'Refrigerator aur Deep Freezer Service',
+        'Copper Brazing, Leak Testing aur Gas Refill',
+        'Confirm Market Rates Ke Liye WhatsApp Karein',
       ],
       headline: 'Apne AC aur Refrigerator ki premium service aur repairing online book karein.',
       subtext:
-        'AC aur Fridge service (PKR 5,000), aik taka brazing (PKR 500), gas refilling, naya chamber/compressor ya annual plan book karein — saaf aur transparent market rates ke saath.',
+        'AC aur Fridge service, copper brazing, gas refilling, naya chamber/compressor ya annual plan book karein — aaj ke confirm rates seedha WhatsApp par maloom karein.',
       ctaPrimary: 'Visit Schedule Karein',
       ctaSecondary: 'Gas & Parts Rates Dekhein',
       brandsLabel: 'Pakistan ke tamam mashoor AC, Fridge aur Deep Freezer brands ki service',
       imageCaption: 'AC aur Refrigerator cooling check, pressure testing aur saaf kaam',
       imageSubcaption:
-        'Peer se Itwar subah 8 se raat 9 · Service PKR 5,000 · Brazing aik taka PKR 500',
+        'Peer se Itwar subah 8 se raat 9 · Confirm rates ke liye WhatsApp 0312-0206065',
       modeCycleBtn: 'Live Cooling Loop',
-      modeUnitsBtn: 'AC & Fridge Reel',
+      modeUnitsBtn: 'AC & Fridge Service Details',
       metrics: [
-        { label: 'Mukammal Service', value: 'PKR 5,000', detail: 'AC ya Fridge full service' },
-        { label: 'Brazing (1 Taka)', value: 'PKR 500', detail: 'Har copper taka laganay ke' },
+        { label: 'Air Conditioners', value: 'AC & DC', detail: 'Inverter, Split, Window & Central' },
+        { label: 'Cooling Units', value: 'Fridge', detail: 'Refrigerators & Deep Freezers' },
         { label: 'Pohnchne Ka Waqt', value: '45 min', detail: 'Lahore, Karachi & Islamabad' },
         { label: 'Kaam Ki Warranty', value: '90 days', detail: 'Mukammal zimmedari ke saath' },
       ],
@@ -520,7 +484,7 @@ export const SITE_COPY: Record<Language, SiteCopy> = {
         {
           num: '02',
           title: 'Condenser, Chamber & Brazing',
-          detail: 'High-pressure wash, capillary/filter drier safai aur PKR 500/taka brazing.',
+          detail: 'High-pressure wash, capillary/filter drier safai aur mazboot copper leak brazing.',
         },
         {
           num: '03',
@@ -587,16 +551,16 @@ export const SITE_COPY: Record<Language, SiteCopy> = {
       selectedPlan: 'Plan Select Ho Gaya',
     },
     owner: {
-      kicker: 'Company Owners & Partners · HA Cool',
-      role: 'Founder & Managing Partner',
-      partnerName: 'Co-Founder',
+      kicker: 'Founders & Direct Rabta · HA Cool',
+      role: 'Owner & Managing Partner',
+      partnerName: 'Aleesh Khan',
       partnerRole: 'Operations & Technical Partner',
-      heading: 'Imandari se inspection, saaf PKR rates aur behtareen kaam har visit par.',
-      bio: 'Humne mil kar HA Cool is liye shuru kiya taake customers ko service (PKR 5,000), aik taka brazing (PKR 500) aur gas/parts ke sahi market rates pehle se pata hon. Aap chahein to gas khud la dein ya hamaray market rate par lagwa lein.',
+      heading: 'Imandari se inspection, saaf kaam aur WhatsApp par confirm rates.',
+      bio: 'Humne mil kar HA Cool is liye shuru kiya taake customers ko AC aur Fridge ki behtareen service ke saath kaam shuru karne se pehle sahi rate aur mukammal tasalli mile. Aap chahein to gas khud la dein ya hamaray confirm market rate par lagwa lein.',
       points: [
         {
-          title: 'Saaf Aur Seedhe Rates',
-          detail: 'Service PKR 5,000, brazing PKR 500/taka aur parts ka rate kaam se pehle confirm.',
+          title: 'Kaam Se Pehle Rate Confirm',
+          detail: 'Mukammal checking ke baad WhatsApp par service aur parts ka rate confirm hota hai.',
         },
         {
           title: 'AC + Fridge Dono Ke Mahir',
@@ -630,12 +594,12 @@ export const SITE_COPY: Record<Language, SiteCopy> = {
       phone: 'Mobile / WhatsApp Number',
       email: 'Email Address',
       address: 'Ghar / Office Ka Pata',
-      notes: 'AC / Fridge Brand ya Masle Ki Tafseel (Ikhtiyari)',
+      notes: 'Apni Mukammal Complain / Masle Ki Tafseel Likhein',
       notesPlaceholder:
-        'Maslan: Dawlance fridge cooling nahi kar raha ya Gree 1.5 ton inverter pani tapka raha hai.',
+        'Apna masla tafseel se likhein — Maslan: Dawlance double-door fridge neeche cooling nahi kar raha ya Gree 1.5 ton inverter pani tapka raha hai aur E6 error de raha hai.',
       addressPlaceholder: 'Ghar / Flat No., Gali, Sector / Block, Shehar',
-      cancelNote: 'Technician aane se 3 ghante pehle tak free cancel ya reschedule kar sakte hain.',
-      confirmBtn: 'Booking Confirm Karein',
+      cancelNote: 'Order submit karne ke baad Admin WhatsApp par bhejna lazmi hai tab hi confirm hoga.',
+      confirmBtn: 'Order Submit Karein',
       summaryTitle: 'Andaazan Bill (Estimate)',
       systemTypeLabel: 'Appliance',
       unitCountLabel: 'Tadaad',
@@ -647,46 +611,36 @@ export const SITE_COPY: Record<Language, SiteCopy> = {
       paymentNote: 'Kaam ke baad Cash / EasyPaisa / Bank',
       partsNote:
         'Gas cylinder, compressor, chamber ya gasket ke rates market ke hisaab se lagayein jayenge aur pehle confirm kiye jayenge.',
-      confirmedLabel: 'Booking Confirm Ho Gayi',
-      confirmedPrefix: 'Technician visit ki tareekh:',
-      refIdLabel: 'Reference ID:',
-      viewBookingsBtn: 'Meri Bookings Dekhein',
-      bookAnotherBtn: 'Ek Aur Appliance Book Karein',
+      confirmedLabel: 'Order Submit Ho Gaya Hai',
+      confirmedPrefix: 'Visit ki tareekh:',
+      congratsTitle: 'Mubarak ho! Aapka service order successfully darj ho gaya hai.',
+      congratsBody:
+        'Aapki service ke liye HA Cool ka mahir technician assign kar diya gaya hai — woh jald aap se rabta karega.',
+      refIdLabel: 'Order ID:',
+      bookAnotherBtn: 'Ek Aur Order Book Karein',
       bookedPackageLabel: 'Book Ki Gayi Service',
       equipmentLabel: 'Appliance Tafseel',
       serviceAddressLabel: 'Service Address',
+      complaintSummaryLabel: 'Complain Ki Tafseel',
       payAfterLabel: 'Kul Raqam (Kaam Ke Baad)',
+      waPopupBadge: 'Order Confirm Karne Ka Lazmi Marhala',
+      waPopupTitle: 'Apna Order Lazmi WhatsApp Par Bhejein',
+      waPopupDesc:
+        'Meharbani farma kar apna mukammal order aur complain Admin WhatsApp (0312-0206065) par bhejein taake aapka order confirm ho sake. WhatsApp message ke baghair order confirm nahi hoga.',
+      waPreviewLabel: 'WhatsApp Message Ka Text (Aapki Tamam Details)',
+      waSendBtn: 'WhatsApp Par Order Bhejein (0312-0206065)',
+      waCopyBtn: 'Text Copy Karein',
+      waCopiedBtn: 'Copy Ho Gaya!',
+      waCloseBtn: 'Band Karein',
+      waReopenBtn: 'WhatsApp Par Order Bhejein (Lazmi)',
       errors: {
         name: 'Baraye meharbani apna mukammal naam likhein.',
         phone: 'Sahi mobile number darj karein (8 se 15 hindse).',
         email: 'Confirmation ke liye sahi email address likhein.',
         address: 'Mukammal ghar ya office ka pata darj karein.',
         date: 'Aaj ya aane wali koi sahi tareekh chunein.',
+        notes: 'Apni AC ya Fridge ki mukammal complain / masla zaroor likhein (kam az kam 5 haroof).',
       },
-    },
-    myBookings: {
-      heading: 'Apni bookings track aur manage karein',
-      subtext:
-        'Reference ID, naam ya phone number se apni booking dhoondein, waqt tabdeel karein ya zaroorat parne par cancel karein.',
-      searchPlaceholder: 'ID, naam ya phone likhein...',
-      all: 'Sab',
-      scheduled: 'Scheduled',
-      completed: 'Completed',
-      cancelled: 'Cancelled',
-      noResultsTitle: 'Koi milti julti booking nahi mili',
-      noResultsDesc: 'Search clear karein ya nayi AC / Fridge service booking schedule karein.',
-      bookBtn: 'Nayi Service Book Karein',
-      rescheduleBtn: 'Waqt Badlein',
-      cancelBtn: 'Cancel Karein',
-      newDate: 'Nayi Tareekh',
-      newSlot: 'Naya Waqt',
-      saveSlot: 'Naya Waqt Save Karein',
-      dismiss: 'Band Karein',
-      confirmCancelPrompt: 'Kya aap yeh booking cancel karna chahte hain?',
-      confirmCancelBtn: 'Haan, Cancel Karein',
-      keepBtn: 'Rehne Dein',
-      estPrefix: 'Andaazan',
-      notePrefix: 'Note:',
     },
     footer: {
       tagline:
@@ -695,11 +649,11 @@ export const SITE_COPY: Record<Language, SiteCopy> = {
       deskHeading: 'WhatsApp & Rabta',
       cities: 'Shehar: Lahore, Karachi, Islamabad aur Rawalpindi',
       hours: 'Schedule: Peer se Itwar, Subah 8 se Raat 9 baje',
-      hotline: 'Husnain: 0312-0206065 / 0312-2115046 · Partner: +92 327 3713758',
+      hotline: 'Husnain: 0312-0206065 / 0312-2115046 · Aleesh Khan: +92 327 3713758',
       whatsappLabel: 'Taza Market Rates Ke Liye WhatsApp Karein',
       support: 'Email: dispatch@hacool.pk',
-      copyright: '© 2026 HA Cool AC & Refrigerator Services · Husnain & Partner',
-      warrantyTag: 'Service PKR 5,000 · Brazing PKR 500/taka · 90 Din Warranty',
+      copyright: '© 2026 HA Cool AC & Refrigerator Services · Husnain & Aleesh Khan',
+      warrantyTag: 'AC aur Fridge Specialist · 90 Din Workmanship Warranty',
     },
   },
 
@@ -708,16 +662,12 @@ export const SITE_COPY: Record<Language, SiteCopy> = {
       services: 'سروسز',
       rates: 'گیس اور پارٹس ریٹس',
       plans: 'پلانز',
-      about: 'تعارف',
-      bookOnline: 'آن لائن بُکنگ',
-      myBookings: 'میری بُکنگز',
+      about: 'بانیان',
       bookService: 'سروس بُک کریں',
     },
     languageBar: {
       label: 'زبان:',
       replayIntro: 'ویلکم اسکرین',
-      soundOn: 'ساؤنڈ ایفیکٹس: آن',
-      soundOff: 'ساؤنڈ ایفیکٹس: آف',
     },
     hub: {
       kicker: 'ایچ اے کول سروس اور ریٹ اسٹوڈیو',
@@ -729,30 +679,29 @@ export const SITE_COPY: Record<Language, SiteCopy> = {
     },
     bookingDesk: {
       scheduleTab: 'سروس وزٹ بُک کریں',
-      trackTab: 'میری بُکنگز دیکھیں',
     },
     hero: {
       kicker: 'ایچ اے کول — اے سی اور ریفریجریٹر ری جنریشن · پاکستان',
       kineticTags: [
-        'اسپلٹ اور انورٹر اے سی جیٹ واش · 5,000 روپے',
-        'فریج اور ڈیپ فریزر سروس · 5,000 روپے',
-        'کاپر بریزنگ (ایک ٹانکا) · 500 روپے',
-        'اصل مارکیٹ گیس سلنڈر اور اسپیئر پارٹس',
+        'ایئر کنڈیشنر اور ڈی سی انورٹر سروس',
+        'فریج اور ڈیپ فریزر کی مکمل مرمت',
+        'کاپر بریزنگ، لیک ٹیسٹنگ اور گیس ری فلنگ',
+        'کنفرم مارکیٹ ریٹس کے لیے واٹس ایپ کریں',
       ],
       headline: 'اے سی اور فریج کی معیاری اور پریمیم سروس اب اپنے وقت پر بُک کریں۔',
       subtext:
-        'اے سی اور فریج سروس (5,000 روپے)، ایک ٹانکا بریزنگ (500 روپے)، گیس ری فلنگ، نیا چیمبر/کمپریسر یا سالانہ پلان واضح PKR ریٹس کے ساتھ بُک کریں۔',
+        'اے سی اور فریج سروس، کاپر بریزنگ، گیس ری فلنگ، نیا چیمبر/کمپریسر یا سالانہ پلان بُک کریں — آج کے کنفرم ریٹس براہِ راست واٹس ایپ پر معلوم کریں۔',
       ctaPrimary: 'وزٹ شیڈول کریں',
       ctaSecondary: 'گیس اور پارٹس ریٹس دیکھیں',
       brandsLabel: 'پاکستان کے تمام مشہور اے سی، فریج اور ڈیپ فریزر برانڈز کی سروس',
       imageCaption: 'اے سی اور فریج کولنگ چیک، پریشر ٹیسٹنگ اور صاف ستھرا کام',
       imageSubcaption:
-        'پیر تا اتوار صبح 8 سے رات 9 · سروس 5,000 روپے · بریزنگ ایک ٹانکا 500 روپے',
+        'پیر تا اتوار صبح 8 سے رات 9 · کنفرم ریٹس کے لیے واٹس ایپ 0312-0206065',
       modeCycleBtn: 'لائیو کولنگ لوپ',
-      modeUnitsBtn: 'اے سی اور فریج ریل',
+      modeUnitsBtn: 'اے سی اور فریج سروس تفصیل',
       metrics: [
-        { label: 'مکمل سروس', value: 'PKR 5,000', detail: 'اے سی یا فریج فل سروس' },
-        { label: 'بریزنگ (1 ٹانکا)', value: 'PKR 500', detail: 'فی کاپر ٹانکا لگانے کے' },
+        { label: 'ایئر کنڈیشنرز', value: 'AC & DC', detail: 'انورٹر، اسپلٹ، ونڈو اور سینٹرل' },
+        { label: 'کولنگ یونٹس', value: 'Fridge', detail: 'فریج اور ڈیپ فریزر سروس' },
         { label: 'پہنچنے کا وقت', value: '45 منٹ', detail: 'لاہور، کراچی اور اسلام آباد' },
         { label: 'کام کی وارنٹی', value: '90 دن', detail: 'مکمل ذمہ داری کے ساتھ' },
       ],
@@ -772,7 +721,7 @@ export const SITE_COPY: Record<Language, SiteCopy> = {
         {
           num: '02',
           title: 'کنڈینسر، چیمبر اور بریزنگ',
-          detail: 'ہائی پریشر واش، کیپلری/فلٹر ڈرائر صفائی اور 500 روپے فی ٹانکا بریزنگ۔',
+          detail: 'ہائی پریشر واش، کیپلری/فلٹر ڈرائر صفائی اور مضبوط کاپر بریزنگ۔',
         },
         {
           num: '03',
@@ -839,16 +788,16 @@ export const SITE_COPY: Record<Language, SiteCopy> = {
       selectedPlan: 'پلان منتخب ہو گیا',
     },
     owner: {
-      kicker: 'کمپنی کے مالکان اور پارٹنرز · ایچ اے کول',
-      role: 'بانی اور منیجنگ پارٹنر',
-      partnerName: 'کو فاؤنڈر',
+      kicker: 'کمپنی مالک اور پارٹنر · ایچ اے کول',
+      role: 'اونر اور منیجنگ پارٹنر',
+      partnerName: 'علیش خان',
       partnerRole: 'آپریشنز اور ٹیکنیکل پارٹنر',
-      heading: 'ایمانداری سے معائنہ، واضح PKR ریٹس اور ہر وزٹ پر معیاری کام۔',
-      bio: 'ہم نے مل کر ایچ اے کول اس لیے شروع کیا تاکہ صارفین کو سروس (5,000 روپے)، بریزنگ (500 روپے فی ٹانکا) اور گیس/پارٹس کے صحیح مارکیٹ ریٹس پہلے سے معلوم ہوں۔ آپ چاہیں تو گیس خود لا سکتے ہیں یا ہمارے مارکیٹ ریٹ پر لگوا سکتے ہیں۔',
+      heading: 'ایمانداری سے معائنہ، معیاری کام اور واٹس ایپ پر کنفرم ریٹس۔',
+      bio: 'ہم نے مل کر ایچ اے کول اس لیے شروع کیا تاکہ صارفین کو اے سی اور فریج کی بہترین سروس کے ساتھ کام شروع ہونے سے پہلے صحیح ریٹس کی مکمل تسلی ہو۔ آپ چاہیں تو گیس خود لا سکتے ہیں یا ہمارے کنفرم مارکیٹ ریٹ پر لگوا سکتے ہیں۔',
       points: [
         {
-          title: 'واضح اور سیدھے ریٹس',
-          detail: 'سروس 5,000 روپے، بریزنگ 500 روپے/ٹانکا اور پارٹس کی قیمت کام سے پہلے طے ہوتی ہے۔',
+          title: 'کام سے پہلے ریٹ کنفرم',
+          detail: 'مکمل چیکنگ کے بعد واٹس ایپ پر سروس اور پارٹس کا ریٹ کنفرم کیا جاتا ہے۔',
         },
         {
           title: 'اے سی اور فریج کے ماہر',
@@ -882,12 +831,12 @@ export const SITE_COPY: Record<Language, SiteCopy> = {
       phone: 'موبائل / واٹس ایپ نمبر',
       email: 'ای میل ایڈریس',
       address: 'گھر یا دفتر کا پتہ',
-      notes: 'اے سی / فریج برانڈ یا مسئلے کی تفصیل (اختیاری)',
+      notes: 'اپنی مکمل شکایت / مسئلے کی تفصیل لکھیں',
       notesPlaceholder:
-        'مثال: ڈاولینس فریج ٹھنڈک نہیں کر رہا یا گری 1.5 ٹن انورٹر پانی ٹپکا رہا ہے۔',
+        'مثال: ڈاولینس ڈبل ڈور فریج نیچے کولنگ نہیں کر رہا یا گری 1.5 ٹن انورٹر پانی ٹپکا رہا ہے اور E6 ایرر دے رہا ہے۔',
       addressPlaceholder: 'مکان / فلیٹ نمبر، گلی، سیکٹر / بلاک، شہر',
-      cancelNote: 'ٹیکنیشن کے آنے سے 3 گھنٹے پہلے تک مفت منسوخی یا وقت تبدیلی کی سہولت۔',
-      confirmBtn: 'بُکنگ کنفرم کریں',
+      cancelNote: 'آرڈر جمع کرانے کے بعد ایڈمن واٹس ایپ پر بھیجنا لازمی ہے، ورنہ آرڈر کنفرم نہیں ہوگا۔',
+      confirmBtn: 'سروس آرڈر جمع کرائیں',
       summaryTitle: 'اندازاً بل',
       systemTypeLabel: 'اپلائنس',
       unitCountLabel: 'تعداد',
@@ -899,46 +848,36 @@ export const SITE_COPY: Record<Language, SiteCopy> = {
       paymentNote: 'کام کے بعد کیش / ایزی پیسہ / بینک',
       partsNote:
         'گیس سلنڈر، کمپریسر، چیمبر یا ڈور ربڑ کے ریٹس مارکیٹ کے حساب سے ہوں گے اور تبدیلی سے پہلے کنفرم کیے جائیں گے۔',
-      confirmedLabel: 'بُکنگ کنفرم ہو گئی',
+      confirmedLabel: 'آرڈر کامیابی سے جمع ہو گیا',
       confirmedPrefix: 'ٹیکنیشن وزٹ کی تاریخ:',
-      refIdLabel: 'ریفرنس آئی ڈی:',
-      viewBookingsBtn: 'میری بُکنگز دیکھیں',
-      bookAnotherBtn: 'ایک اور یونٹ بُک کریں',
+      congratsTitle: 'مبارک ہو! آپ کی سروس کی درخواست جمع ہو گئی ہے۔',
+      congratsBody:
+        'آپ کی سروس کے لیے ایچ اے کول کا ماہر ٹیکنیشن مقرر کر دیا گیا ہے — وہ جلد آپ سے رابطہ کرے گا۔',
+      refIdLabel: 'آرڈر آئی ڈی:',
+      bookAnotherBtn: 'ایک اور آرڈر بُک کریں',
       bookedPackageLabel: 'بُک کی گئی سروس',
       equipmentLabel: 'اپلائنس تفصیل',
       serviceAddressLabel: 'سروس ایڈریس',
+      complaintSummaryLabel: 'شکایت کی تفصیل',
       payAfterLabel: 'کل رقم (کام کے بعد)',
+      waPopupBadge: 'آرڈر کنفرم کرنے کا لازمی مرحلہ',
+      waPopupTitle: 'آرڈر کنفرم کرنے کے لیے واٹس ایپ پر بھیجیں',
+      waPopupDesc:
+        'براہ مہربانی اپنا آرڈر اور شکایت ایڈمن واٹس ایپ (0312-0206065) پر لازمی بھیجیں تاکہ آپ کا آرڈر کنفرم ہو سکے۔ اس کے بغیر آرڈر کنفرم نہیں ہوگا۔',
+      waPreviewLabel: 'واٹس ایپ میسج کا متن (آپ کی مکمل تفصیلات)',
+      waSendBtn: 'واٹس ایپ پر آرڈر بھیجیں (0312-0206065)',
+      waCopyBtn: 'متن کاپی کریں',
+      waCopiedBtn: 'کاپی ہو گیا!',
+      waCloseBtn: 'بند کریں',
+      waReopenBtn: 'واٹس ایپ پر آرڈر بھیجیں (لازمی)',
       errors: {
         name: 'براہ مہربانی اپنا مکمل نام درج کریں۔',
         phone: 'درست موبائل نمبر درج کریں (8 سے 15 ہندسے)۔',
         email: 'تصدیق کے لیے درست ای میل ایڈریس لکھیں۔',
         address: 'براہ مہربانی مکمل گھر یا دفتر کا پتہ لکھیں۔',
         date: 'آج یا آنے والی کوئی درست تاریخ منتخب کریں۔',
+        notes: 'اپنے اے سی یا فریج کی شکایت / مسئلہ تفصیل سے لکھیں (کم از کم 5 حروف)۔',
       },
-    },
-    myBookings: {
-      heading: 'اپنی بُکنگز دیکھیں اور منظم کریں',
-      subtext:
-        'ریفرنس آئی ڈی، نام یا فون نمبر سے اپنی بُکنگ تلاش کریں، وقت تبدیل کریں یا منسوخ کریں۔',
-      searchPlaceholder: 'آئی ڈی، نام یا فون لکھیں...',
-      all: 'تمام',
-      scheduled: 'شیڈولڈ',
-      completed: 'مکمل',
-      cancelled: 'منسوخ',
-      noResultsTitle: 'کوئی بُکنگ نہیں ملی',
-      noResultsDesc: 'تلاش صاف کریں یا نئی اے سی / فریج سروس بُک کریں۔',
-      bookBtn: 'نئی سروس بُک کریں',
-      rescheduleBtn: 'وقت بدلیں',
-      cancelBtn: 'منسوخ کریں',
-      newDate: 'نئی تاریخ',
-      newSlot: 'نیا وقت',
-      saveSlot: 'نیا وقت محفوظ کریں',
-      dismiss: 'بند کریں',
-      confirmCancelPrompt: 'کیا آپ واقعی یہ بُکنگ منسوخ کرنا چاہتے ہیں؟',
-      confirmCancelBtn: 'جی ہاں، منسوخ کریں',
-      keepBtn: 'رہنے دیں',
-      estPrefix: 'اندازاً',
-      notePrefix: 'نوٹ:',
     },
     footer: {
       tagline:
@@ -947,11 +886,11 @@ export const SITE_COPY: Record<Language, SiteCopy> = {
       deskHeading: 'واٹس ایپ اور رابطہ',
       cities: 'شہر: لاہور، کراچی، اسلام آباد اور راولپنڈی',
       hours: 'شیڈول: پیر تا اتوار، صبح 8 سے رات 9 بجے',
-      hotline: 'حسنین: 0312-0206065 / 0312-2115046 · پارٹنر: +92 327 3713758',
+      hotline: 'حسنین: 0312-0206065 / 0312-2115046 · علیش خان: +92 327 3713758',
       whatsappLabel: 'تازہ مارکیٹ ریٹس کے لیے واٹس ایپ کریں',
       support: 'ای میل: dispatch@hacool.pk',
-      copyright: '© 2026 ایچ اے کول اے سی اور فریج سروسز · حسنین اور پارٹنر',
-      warrantyTag: 'سروس 5,000 روپے · بریزنگ 500/ٹانکا · 90 دن وارنٹی',
+      copyright: '© 2026 ایچ اے کول اے سی اور فریج سروسز · حسنین اور علیش خان',
+      warrantyTag: 'اے سی اور فریج ماہرین · 90 دن وارنٹی',
     },
   },
 };

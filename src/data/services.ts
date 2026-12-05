@@ -45,9 +45,9 @@ export const WHATSAPP_CONTACTS: WhatsAppContact[] = [
   },
   {
     id: 'partner',
-    nameEn: 'Co-Founder & Partner',
-    nameRoman: 'Co-Founder & Partner',
-    nameUr: 'کو فاؤنڈر اور پارٹنر',
+    nameEn: 'Aleesh Khan',
+    nameRoman: 'Aleesh Khan',
+    nameUr: 'علیش خان',
     roleEn: 'Operations & Technical Partner',
     roleRoman: 'Operations & Technical Partner',
     roleUr: 'آپریشنز اور ٹیکنیکل پارٹنر',
@@ -69,6 +69,42 @@ export function getWhatsAppUrl(customMessage?: string, phoneRaw: string = WHATSA
     customMessage ||
     'Assalam-o-Alaikum HA Cool, mujhe AC/Refrigerator service aur latest market rates maloom karne hain.';
   return `https://wa.me/${phoneRaw}?text=${encodeURIComponent(msg)}`;
+}
+
+export function formatOrderWhatsAppMessage(booking: BookingRecord): string {
+  const brazingText =
+    booking.brazingJoints && booking.brazingJoints > 0
+      ? `${booking.brazingJoints} taka (${formatPKR(booking.brazingJoints * BRAZING_RATE_PER_JOINT)})`
+      : 'None (0)';
+
+  const lines = [
+    '*HA Cool — New Service Order Request*',
+    `Order ID: ${booking.id}`,
+    '--------------------------------',
+    `Customer Name: ${booking.customerName}`,
+    `Phone: ${booking.phone}`,
+    `Email: ${booking.email}`,
+    `Address: ${booking.address}`,
+    '--------------------------------',
+    `Order Type: ${booking.itemType === 'plan' ? 'Annual Maintenance Plan' : 'Service Visit'}`,
+    `Selected Service / Plan: ${booking.itemName}`,
+    `Appliance Type: ${booking.acType}`,
+    `Number of Units: ${booking.unitCount}`,
+    `Brazing / Copper Taka: ${brazingText}`,
+    `Preferred Date: ${booking.preferredDate}`,
+    `Arrival Window: ${booking.timeSlot}`,
+    `Customer Complaint / Issue: ${booking.notes || 'No extra notes provided'}`,
+    '--------------------------------',
+    `Estimated Total: ${formatPKR(booking.estimatedTotal)}`,
+    'Please confirm my HA Cool booking.',
+  ];
+
+  return lines.join('\n');
+}
+
+export function getOrderWhatsAppUrl(booking: BookingRecord): string {
+  const message = formatOrderWhatsAppMessage(booking);
+  return `https://wa.me/${WHATSAPP_NUMBER_RAW}?text=${encodeURIComponent(message)}`;
 }
 
 export const AC_SERVICES: AcService[] = [
@@ -503,46 +539,5 @@ export const CUSTOMER_OUTCOMES: CustomerOutcome[] = [
     customerName: 'Ayesha Siddiqui',
     role: 'Homeowner',
     location: 'Model Town, Lahore',
-  },
-];
-
-export const INITIAL_SAMPLE_BOOKINGS: BookingRecord[] = [
-  {
-    id: 'HA-2026-4812',
-    itemType: 'service',
-    itemId: 'deep-jet-wash',
-    itemName: 'AC Deep Jet-Wash Service',
-    acType: 'DC Inverter AC',
-    unitCount: 2,
-    brazingJoints: 0,
-    preferredDate: '2026-12-06',
-    timeSlot: '09:00 AM – 11:00 AM',
-    customerName: 'Bilal Ahmed',
-    phone: '+92 300 4189204',
-    email: 'bilal.ahmed@example.com',
-    address: 'House 14-B, Street 6, Gulberg III, Lahore',
-    notes: 'Master bedroom and lounge Gree units need deep coil & filter wash.',
-    estimatedTotal: 10000,
-    status: 'Scheduled',
-    createdAt: '2026-12-03T14:20:00.000Z',
-  },
-  {
-    id: 'HA-2026-4759',
-    itemType: 'service',
-    itemId: 'refrigerator-full-service',
-    itemName: 'Refrigerator & Deep Freezer Service',
-    acType: 'Refrigerator / Deep Freezer',
-    unitCount: 1,
-    brazingJoints: 2,
-    preferredDate: '2026-11-28',
-    timeSlot: '02:30 PM – 04:30 PM',
-    customerName: 'Sana Farooq',
-    phone: '+92 321 7740192',
-    email: 'sana.farooq@example.com',
-    address: 'Apartment 502, Clifton Block 2, Karachi',
-    notes: 'Dawlance fridge capillary & filter drier replaced with 2 brazing joints.',
-    estimatedTotal: 6000,
-    status: 'Completed',
-    createdAt: '2026-11-25T09:10:00.000Z',
   },
 ];
