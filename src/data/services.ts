@@ -8,19 +8,67 @@ import {
   PartRateItem,
 } from '../types/booking';
 
-export const WHATSAPP_NUMBER_RAW = '923008421900';
-export const WHATSAPP_DISPLAY = '+92 300 842 1900';
+export interface WhatsAppContact {
+  id: 'husnain-1' | 'husnain-2' | 'partner';
+  nameEn: string;
+  nameRoman: string;
+  nameUr: string;
+  roleEn: string;
+  roleRoman: string;
+  roleUr: string;
+  raw: string;
+  display: string;
+}
+
+export const WHATSAPP_CONTACTS: WhatsAppContact[] = [
+  {
+    id: 'husnain-1',
+    nameEn: 'Husnain (Primary)',
+    nameRoman: 'Husnain (Number 1)',
+    nameUr: 'حسنین (نمبر 1)',
+    roleEn: 'Founder & Managing Partner',
+    roleRoman: 'Founder & Managing Partner',
+    roleUr: 'بانی اور منیجنگ پارٹنر',
+    raw: '923120206065',
+    display: '0312-0206065',
+  },
+  {
+    id: 'husnain-2',
+    nameEn: 'Husnain (Secondary)',
+    nameRoman: 'Husnain (Number 2)',
+    nameUr: 'حسنین (نمبر 2)',
+    roleEn: 'Direct Dispatch & Support',
+    roleRoman: 'Direct Dispatch & Rabta',
+    roleUr: 'ڈائریکٹ ڈسپیچ اور رابطہ',
+    raw: '923122115046',
+    display: '0312-2115046',
+  },
+  {
+    id: 'partner',
+    nameEn: 'Co-Founder & Partner',
+    nameRoman: 'Co-Founder & Partner',
+    nameUr: 'کو فاؤنڈر اور پارٹنر',
+    roleEn: 'Operations & Technical Partner',
+    roleRoman: 'Operations & Technical Partner',
+    roleUr: 'آپریشنز اور ٹیکنیکل پارٹنر',
+    raw: '923273713758',
+    display: '+92 327 3713758',
+  },
+];
+
+export const WHATSAPP_NUMBER_RAW = WHATSAPP_CONTACTS[0].raw;
+export const WHATSAPP_DISPLAY = WHATSAPP_CONTACTS[0].display;
 export const BRAZING_RATE_PER_JOINT = 500;
 
 export function formatPKR(amount: number): string {
   return `PKR ${amount.toLocaleString('en-PK')}`;
 }
 
-export function getWhatsAppUrl(customMessage?: string): string {
+export function getWhatsAppUrl(customMessage?: string, phoneRaw: string = WHATSAPP_NUMBER_RAW): string {
   const msg =
     customMessage ||
     'Assalam-o-Alaikum HA Cool, mujhe AC/Refrigerator service aur latest market rates maloom karne hain.';
-  return `https://wa.me/${WHATSAPP_NUMBER_RAW}?text=${encodeURIComponent(msg)}`;
+  return `https://wa.me/${phoneRaw}?text=${encodeURIComponent(msg)}`;
 }
 
 export const AC_SERVICES: AcService[] = [

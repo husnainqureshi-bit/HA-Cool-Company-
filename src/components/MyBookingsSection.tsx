@@ -3,6 +3,7 @@ import { CalendarClock, Search, XCircle } from 'lucide-react';
 import { TIME_SLOTS, formatPKR } from '../data/services';
 import { SiteCopy } from '../data/translations';
 import { BookingRecord, BookingStatus } from '../types/booking';
+import { playSoftTone, playSwitchSound, playTapSound } from '../utils/soundEffects';
 
 interface MyBookingsSectionProps {
   copy: SiteCopy['myBookings'];
@@ -67,17 +68,16 @@ export function MyBookingsSection({
   };
 
   return (
-    <section id="my-bookings" className="py-16 lg:py-20 bg-slate-50">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
-          <div className="max-w-xl">
-            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
-              {copy.heading}
-            </h2>
-            <p className="mt-2.5 text-base text-slate-600">
-              {copy.subtext}
-            </p>
-          </div>
+    <div>
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-7">
+        <div className="max-w-xl">
+          <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+            {copy.heading}
+          </h3>
+          <p className="mt-2 text-sm sm:text-base text-slate-600">
+            {copy.subtext}
+          </p>
+        </div>
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
             <div className="relative">
@@ -97,7 +97,10 @@ export function MyBookingsSection({
                 <button
                   key={status}
                   type="button"
-                  onClick={() => setStatusFilter(status)}
+                  onClick={() => {
+                    playSwitchSound();
+                    setStatusFilter(status);
+                  }}
                   className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     statusFilter === status
                       ? 'bg-white text-slate-900 shadow-xs'
@@ -286,6 +289,7 @@ export function MyBookingsSection({
                         <button
                           type="button"
                           onClick={() => {
+                            playSoftTone();
                             onCancelBooking(booking.id);
                             setConfirmCancelId(null);
                           }}
@@ -295,7 +299,10 @@ export function MyBookingsSection({
                         </button>
                         <button
                           type="button"
-                          onClick={() => setConfirmCancelId(null)}
+                          onClick={() => {
+                            playTapSound();
+                            setConfirmCancelId(null);
+                          }}
                           className="px-4 py-2 text-xs font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg cursor-pointer"
                         >
                           {copy.keepBtn}
@@ -308,7 +315,6 @@ export function MyBookingsSection({
             })}
           </div>
         )}
-      </div>
-    </section>
+    </div>
   );
 }

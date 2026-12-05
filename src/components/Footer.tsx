@@ -1,19 +1,26 @@
-import { getWhatsAppUrl } from '../data/services';
+import { WHATSAPP_CONTACTS, getWhatsAppUrl } from '../data/services';
 import { BRAND_LOGO_PATH, SiteCopy } from '../data/translations';
+import { NavTarget } from './Navbar';
 import { WhatsAppIcon } from './WhatsAppIcon';
+import { playTapSound } from '../utils/soundEffects';
 
 interface FooterProps {
   copy: SiteCopy['footer'];
   navCopy: SiteCopy['nav'];
+  onNavigateTarget: (target: NavTarget) => void;
 }
 
-export function Footer({ copy, navCopy }: FooterProps) {
+export function Footer({ copy, navCopy, onNavigateTarget }: FooterProps) {
   return (
-    <footer className="bg-slate-900 text-slate-300 border-t border-slate-800">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-slate-800">
-          <div className="md:col-span-5">
-            <a href="#top" className="inline-flex items-center gap-3 font-display text-xl font-bold tracking-tight text-white">
+    <footer className="bg-slate-950 text-slate-300 border-t border-slate-800">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-slate-800">
+          <div className="md:col-span-4">
+            <a
+              href="#top"
+              onClick={() => playTapSound()}
+              className="inline-flex items-center gap-3 font-display text-xl font-bold tracking-tight text-white"
+            >
               <img
                 src={BRAND_LOGO_PATH}
                 alt="HA Cool Logo"
@@ -27,58 +34,100 @@ export function Footer({ copy, navCopy }: FooterProps) {
             </p>
           </div>
 
-          <div className="md:col-span-3 space-y-2.5 text-sm">
+          <div className="md:col-span-3 space-y-2 text-sm">
             <p className="font-semibold text-white">{copy.navHeading}</p>
-            <ul className="space-y-2 text-slate-400">
+            <ul className="space-y-1.5 text-slate-400">
               <li>
-                <a href="#services" className="hover:text-white transition-colors">
+                <button
+                  type="button"
+                  onClick={() => {
+                    playTapSound();
+                    onNavigateTarget('services');
+                  }}
+                  className="hover:text-white transition-colors cursor-pointer"
+                >
                   {navCopy.services}
-                </a>
+                </button>
               </li>
               <li>
-                <a href="#rate-list" className="hover:text-white transition-colors">
+                <button
+                  type="button"
+                  onClick={() => {
+                    playTapSound();
+                    onNavigateTarget('rates');
+                  }}
+                  className="hover:text-white transition-colors cursor-pointer"
+                >
                   {navCopy.rates}
-                </a>
+                </button>
               </li>
               <li>
-                <a href="#maintenance-plans" className="hover:text-white transition-colors">
+                <button
+                  type="button"
+                  onClick={() => {
+                    playTapSound();
+                    onNavigateTarget('plans');
+                  }}
+                  className="hover:text-white transition-colors cursor-pointer"
+                >
                   {navCopy.plans}
-                </a>
+                </button>
               </li>
               <li>
-                <a href="#about-owner" className="hover:text-white transition-colors">
+                <button
+                  type="button"
+                  onClick={() => {
+                    playTapSound();
+                    onNavigateTarget('partners');
+                  }}
+                  className="hover:text-white transition-colors cursor-pointer"
+                >
                   {navCopy.about}
-                </a>
+                </button>
               </li>
               <li>
-                <a href="#my-bookings" className="hover:text-white transition-colors">
+                <button
+                  type="button"
+                  onClick={() => {
+                    playTapSound();
+                    onNavigateTarget('my-bookings');
+                  }}
+                  className="hover:text-white transition-colors cursor-pointer"
+                >
                   {navCopy.myBookings}
-                </a>
+                </button>
               </li>
             </ul>
           </div>
 
-          <div className="md:col-span-4 space-y-2.5 text-sm">
+          <div className="md:col-span-5 space-y-2.5 text-sm">
             <p className="font-semibold text-white">{copy.deskHeading}</p>
-            <p className="text-slate-400">{copy.cities}</p>
-            <p className="text-slate-400">{copy.hours}</p>
-            <p className="text-slate-400 font-mono tabular-nums">{copy.hotline}</p>
-            <p className="text-slate-400">{copy.support}</p>
-            <div className="pt-2">
-              <a
-                href={getWhatsAppUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-emerald-700 hover:bg-emerald-800 rounded-lg transition-colors"
-              >
-                <WhatsAppIcon className="w-4 h-4" />
-                <span>{copy.whatsappLabel}</span>
-              </a>
+            <p className="text-slate-400 text-xs">{copy.cities} · {copy.hours}</p>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1" dir="ltr">
+              {WHATSAPP_CONTACTS.map((contact) => (
+                <a
+                  key={contact.id}
+                  href={getWhatsAppUrl('Assalam-o-Alaikum HA Cool, mujhe AC/Fridge service ya rate confirm karna hai.', contact.raw)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => playTapSound()}
+                  className="flex flex-col p-2.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-emerald-500 transition-colors"
+                >
+                  <span className="text-[11px] text-slate-400 truncate">{contact.nameEn}</span>
+                  <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-emerald-400 mt-0.5 whitespace-nowrap">
+                    <WhatsAppIcon className="w-3.5 h-3.5 shrink-0" />
+                    {contact.display}
+                  </span>
+                </a>
+              ))}
             </div>
+
+            <p className="text-slate-400 text-xs">{copy.support}</p>
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-slate-500">
+        <div className="pt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-slate-500">
           <p>{copy.copyright}</p>
           <p>{copy.warrantyTag}</p>
         </div>

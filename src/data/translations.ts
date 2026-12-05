@@ -1,7 +1,6 @@
 import { Language } from '../types/booking';
 
-export const BRAND_LOGO_PATH =
-  '/assets/aistudio/Design_logo_for_company_dfc53995_2K_ad1e1a52.jpg';
+export const BRAND_LOGO_PATH = '/assets/brand/hacool-logo.jpg';
 
 export interface SiteCopy {
   nav: {
@@ -16,9 +15,24 @@ export interface SiteCopy {
   languageBar: {
     label: string;
     replayIntro: string;
+    soundOn: string;
+    soundOff: string;
+  };
+  hub: {
+    kicker: string;
+    heading: string;
+    servicesTab: string;
+    ratesTab: string;
+    plansTab: string;
+    partnersTab: string;
+  };
+  bookingDesk: {
+    scheduleTab: string;
+    trackTab: string;
   };
   hero: {
     kicker: string;
+    kineticTags: string[];
     headline: string;
     subtext: string;
     ctaPrimary: string;
@@ -26,6 +40,8 @@ export interface SiteCopy {
     brandsLabel: string;
     imageCaption: string;
     imageSubcaption: string;
+    modeCycleBtn: string;
+    modeUnitsBtn: string;
     metrics: { label: string; value: string; detail: string }[];
   };
   coolingShowcase: {
@@ -86,6 +102,8 @@ export interface SiteCopy {
   owner: {
     kicker: string;
     role: string;
+    partnerName: string;
+    partnerRole: string;
     heading: string;
     bio: string;
     points: { title: string; detail: string }[];
@@ -194,18 +212,40 @@ export const SITE_COPY: Record<Language, SiteCopy> = {
     languageBar: {
       label: 'Language:',
       replayIntro: 'Welcome Screen',
+      soundOn: 'Sound Effects: On',
+      soundOff: 'Sound Effects: Off',
+    },
+    hub: {
+      kicker: 'HA Cool Service & Rate Studio',
+      heading: 'Explore Services, Rates, Plans & Founders in one place',
+      servicesTab: 'AC & Fridge Services',
+      ratesTab: 'Gas & Parts Rates',
+      plansTab: 'Plans, Cycle & Hours',
+      partnersTab: 'Founders & Contacts',
+    },
+    bookingDesk: {
+      scheduleTab: 'Schedule Service Visit',
+      trackTab: 'Track & Manage Bookings',
     },
     hero: {
-      kicker: 'HA Cool — AC & Refrigerator Service & Regeneration · Pakistan',
-      headline: 'Complete air conditioner and refrigerator repair on your schedule.',
+      kicker: 'HA Cool — AC & Refrigerator Regeneration · Pakistan',
+      kineticTags: [
+        'Split & DC Inverter AC Jet-Wash · PKR 5,000',
+        'Refrigerator & Deep Freezer Care · PKR 5,000',
+        'Copper Brazing / Taka · PKR 500 per joint',
+        'Original Market Gas Cylinders & Spare Parts',
+      ],
+      headline: 'Luxury-grade air conditioner and refrigerator care on your schedule.',
       subtext:
-        'Book AC & fridge servicing (PKR 5,000), copper brazing (PKR 500/joint), gas charging, chamber/compressor replacement, or annual maintenance across Lahore, Karachi & Islamabad.',
+        'Book AC & fridge servicing (PKR 5,000), copper brazing (PKR 500/taka), gas refilling, or compressor & gasket replacement across Pakistan with live market transparency.',
       ctaPrimary: 'Schedule a Visit',
       ctaSecondary: 'Check Gas & Part Rates',
       brandsLabel: 'Servicing AC, Refrigerator & Deep Freezer brands across Pakistan',
       imageCaption: 'AC & Refrigerator diagnostics, pressure testing, and clean service guarantee',
       imageSubcaption:
         'Mon–Sun 08:00 AM to 09:00 PM · Standard Service PKR 5,000 · Brazing PKR 500/joint',
+      modeCycleBtn: 'Live Cooling Loop',
+      modeUnitsBtn: 'AC & Fridge Reel',
       metrics: [
         { label: 'Standard Service', value: 'PKR 5,000', detail: 'AC or Refrigerator full check' },
         { label: 'Brazing / Taka', value: 'PKR 500', detail: 'Per copper weld joint' },
@@ -295,10 +335,12 @@ export const SITE_COPY: Record<Language, SiteCopy> = {
       selectedPlan: 'Plan Selected',
     },
     owner: {
-      kicker: 'Meet the Owner · HA Cool',
-      role: 'Founder & Owner · HA Cool AC & Refrigerator Services',
+      kicker: 'Meet the Founders · HA Cool',
+      role: 'Founder & Managing Partner',
+      partnerName: 'Co-Founder',
+      partnerRole: 'Operations & Technical Partner',
       heading: 'Honest diagnostics, clear PKR rates, and reliable work on every visit.',
-      bio: 'I started HA Cool so families and offices in Pakistan always know exact labor, service (PKR 5,000), brazing (PKR 500/joint), and market part rates upfront. You can even bring your own gas cylinder or buy through us at transparent market pricing.',
+      bio: 'We started HA Cool together so families and offices in Pakistan always know exact labor, service (PKR 5,000), brazing (PKR 500/joint), and market part rates upfront. You can even bring your own gas cylinder or buy through us at transparent market pricing.',
       points: [
         {
           title: 'Clear Rate Breakdown',
@@ -401,10 +443,10 @@ export const SITE_COPY: Record<Language, SiteCopy> = {
       deskHeading: 'Dispatch & WhatsApp',
       cities: 'Cities: Lahore, Karachi, Islamabad & Rawalpindi',
       hours: 'Schedule: Mon–Sun, 08:00 AM – 09:00 PM',
-      hotline: 'Phone / WhatsApp: +92 300 842 1900',
+      hotline: 'Husnain: 0312-0206065 / 0312-2115046 · Partner: +92 327 3713758',
       whatsappLabel: 'Message on WhatsApp for Live Market Rates',
       support: 'Support: dispatch@hacool.pk',
-      copyright: '© 2026 HA Cool AC & Refrigerator Services · Owned by Husnain',
+      copyright: '© 2026 HA Cool AC & Refrigerator Services · Husnain & Partner',
       warrantyTag: 'Service PKR 5,000 · Brazing PKR 500/taka · 90-Day Warranty',
     },
   },
@@ -422,10 +464,30 @@ export const SITE_COPY: Record<Language, SiteCopy> = {
     languageBar: {
       label: 'Zaban:',
       replayIntro: 'Welcome Screen',
+      soundOn: 'Sound Effects: On',
+      soundOff: 'Sound Effects: Off',
+    },
+    hub: {
+      kicker: 'HA Cool Service & Rate Studio',
+      heading: 'Services, Gas Rates, Annual Plans aur Founders ek hi jagah dekhein',
+      servicesTab: 'AC & Fridge Services',
+      ratesTab: 'Gas & Parts Rates',
+      plansTab: 'Plans, Cycle & Schedule',
+      partnersTab: 'Owners & WhatsApp',
+    },
+    bookingDesk: {
+      scheduleTab: 'Service Book Karein',
+      trackTab: 'Meri Bookings Track Karein',
     },
     hero: {
-      kicker: 'HA Cool — AC aur Refrigerator Service & Repairing · Pakistan',
-      headline: 'Apne AC aur Refrigerator ki mukammal service aur repairing online book karein.',
+      kicker: 'HA Cool — AC aur Refrigerator Regeneration · Pakistan',
+      kineticTags: [
+        'Split & Inverter AC Jet-Wash · PKR 5,000',
+        'Refrigerator & Deep Freezer Service · PKR 5,000',
+        'Aik Taka Brazing · PKR 500 / Joint',
+        'Original Market Gas Cylinders & Spare Parts',
+      ],
+      headline: 'Apne AC aur Refrigerator ki premium service aur repairing online book karein.',
       subtext:
         'AC aur Fridge service (PKR 5,000), aik taka brazing (PKR 500), gas refilling, naya chamber/compressor ya annual plan book karein — saaf aur transparent market rates ke saath.',
       ctaPrimary: 'Visit Schedule Karein',
@@ -434,6 +496,8 @@ export const SITE_COPY: Record<Language, SiteCopy> = {
       imageCaption: 'AC aur Refrigerator cooling check, pressure testing aur saaf kaam',
       imageSubcaption:
         'Peer se Itwar subah 8 se raat 9 · Service PKR 5,000 · Brazing aik taka PKR 500',
+      modeCycleBtn: 'Live Cooling Loop',
+      modeUnitsBtn: 'AC & Fridge Reel',
       metrics: [
         { label: 'Mukammal Service', value: 'PKR 5,000', detail: 'AC ya Fridge full service' },
         { label: 'Brazing (1 Taka)', value: 'PKR 500', detail: 'Har copper taka laganay ke' },
@@ -523,10 +587,12 @@ export const SITE_COPY: Record<Language, SiteCopy> = {
       selectedPlan: 'Plan Select Ho Gaya',
     },
     owner: {
-      kicker: 'Company Owner · HA Cool',
-      role: 'Founder & Owner · HA Cool AC & Refrigerator Services',
+      kicker: 'Company Owners & Partners · HA Cool',
+      role: 'Founder & Managing Partner',
+      partnerName: 'Co-Founder',
+      partnerRole: 'Operations & Technical Partner',
       heading: 'Imandari se inspection, saaf PKR rates aur behtareen kaam har visit par.',
-      bio: 'Maine HA Cool is liye shuru kiya taake customers ko service (PKR 5,000), aik taka brazing (PKR 500) aur gas/parts ke sahi market rates pehle se pata hon. Aap chahein to gas khud la dein ya hamaray market rate par lagwa lein.',
+      bio: 'Humne mil kar HA Cool is liye shuru kiya taake customers ko service (PKR 5,000), aik taka brazing (PKR 500) aur gas/parts ke sahi market rates pehle se pata hon. Aap chahein to gas khud la dein ya hamaray market rate par lagwa lein.',
       points: [
         {
           title: 'Saaf Aur Seedhe Rates',
@@ -629,10 +695,10 @@ export const SITE_COPY: Record<Language, SiteCopy> = {
       deskHeading: 'WhatsApp & Rabta',
       cities: 'Shehar: Lahore, Karachi, Islamabad aur Rawalpindi',
       hours: 'Schedule: Peer se Itwar, Subah 8 se Raat 9 baje',
-      hotline: 'Phone / WhatsApp: +92 300 842 1900',
+      hotline: 'Husnain: 0312-0206065 / 0312-2115046 · Partner: +92 327 3713758',
       whatsappLabel: 'Taza Market Rates Ke Liye WhatsApp Karein',
       support: 'Email: dispatch@hacool.pk',
-      copyright: '© 2026 HA Cool AC & Refrigerator Services · Owner: Husnain',
+      copyright: '© 2026 HA Cool AC & Refrigerator Services · Husnain & Partner',
       warrantyTag: 'Service PKR 5,000 · Brazing PKR 500/taka · 90 Din Warranty',
     },
   },
@@ -650,10 +716,30 @@ export const SITE_COPY: Record<Language, SiteCopy> = {
     languageBar: {
       label: 'زبان:',
       replayIntro: 'ویلکم اسکرین',
+      soundOn: 'ساؤنڈ ایفیکٹس: آن',
+      soundOff: 'ساؤنڈ ایفیکٹس: آف',
+    },
+    hub: {
+      kicker: 'ایچ اے کول سروس اور ریٹ اسٹوڈیو',
+      heading: 'سروسز، گیس ریٹس، پلانز اور پارٹنرز ایک ہی جگہ دیکھیں',
+      servicesTab: 'اے سی اور فریج سروسز',
+      ratesTab: 'گیس اور پارٹس ریٹس',
+      plansTab: 'پلانز، سائیکل اور شیڈول',
+      partnersTab: 'مالکان اور واٹس ایپ',
+    },
+    bookingDesk: {
+      scheduleTab: 'سروس وزٹ بُک کریں',
+      trackTab: 'میری بُکنگز دیکھیں',
     },
     hero: {
-      kicker: 'ایچ اے کول — اے سی اور ریفریجریٹر سروس اور مرمت · پاکستان',
-      headline: 'اے سی اور فریج کی مکمل سروس اور مرمت اب اپنے وقت پر بُک کریں۔',
+      kicker: 'ایچ اے کول — اے سی اور ریفریجریٹر ری جنریشن · پاکستان',
+      kineticTags: [
+        'اسپلٹ اور انورٹر اے سی جیٹ واش · 5,000 روپے',
+        'فریج اور ڈیپ فریزر سروس · 5,000 روپے',
+        'کاپر بریزنگ (ایک ٹانکا) · 500 روپے',
+        'اصل مارکیٹ گیس سلنڈر اور اسپیئر پارٹس',
+      ],
+      headline: 'اے سی اور فریج کی معیاری اور پریمیم سروس اب اپنے وقت پر بُک کریں۔',
       subtext:
         'اے سی اور فریج سروس (5,000 روپے)، ایک ٹانکا بریزنگ (500 روپے)، گیس ری فلنگ، نیا چیمبر/کمپریسر یا سالانہ پلان واضح PKR ریٹس کے ساتھ بُک کریں۔',
       ctaPrimary: 'وزٹ شیڈول کریں',
@@ -662,6 +748,8 @@ export const SITE_COPY: Record<Language, SiteCopy> = {
       imageCaption: 'اے سی اور فریج کولنگ چیک، پریشر ٹیسٹنگ اور صاف ستھرا کام',
       imageSubcaption:
         'پیر تا اتوار صبح 8 سے رات 9 · سروس 5,000 روپے · بریزنگ ایک ٹانکا 500 روپے',
+      modeCycleBtn: 'لائیو کولنگ لوپ',
+      modeUnitsBtn: 'اے سی اور فریج ریل',
       metrics: [
         { label: 'مکمل سروس', value: 'PKR 5,000', detail: 'اے سی یا فریج فل سروس' },
         { label: 'بریزنگ (1 ٹانکا)', value: 'PKR 500', detail: 'فی کاپر ٹانکا لگانے کے' },
@@ -751,10 +839,12 @@ export const SITE_COPY: Record<Language, SiteCopy> = {
       selectedPlan: 'پلان منتخب ہو گیا',
     },
     owner: {
-      kicker: 'کمپنی کے مالک · ایچ اے کول',
-      role: 'بانی اور مالک · ایچ اے کول اے سی اور فریج سروسز',
+      kicker: 'کمپنی کے مالکان اور پارٹنرز · ایچ اے کول',
+      role: 'بانی اور منیجنگ پارٹنر',
+      partnerName: 'کو فاؤنڈر',
+      partnerRole: 'آپریشنز اور ٹیکنیکل پارٹنر',
       heading: 'ایمانداری سے معائنہ، واضح PKR ریٹس اور ہر وزٹ پر معیاری کام۔',
-      bio: 'میں نے ایچ اے کول اس لیے شروع کیا تاکہ صارفین کو سروس (5,000 روپے)، بریزنگ (500 روپے فی ٹانکا) اور گیس/پارٹس کے صحیح مارکیٹ ریٹس پہلے سے معلوم ہوں۔ آپ چاہیں تو گیس خود لا سکتے ہیں یا ہمارے مارکیٹ ریٹ پر لگوا سکتے ہیں۔',
+      bio: 'ہم نے مل کر ایچ اے کول اس لیے شروع کیا تاکہ صارفین کو سروس (5,000 روپے)، بریزنگ (500 روپے فی ٹانکا) اور گیس/پارٹس کے صحیح مارکیٹ ریٹس پہلے سے معلوم ہوں۔ آپ چاہیں تو گیس خود لا سکتے ہیں یا ہمارے مارکیٹ ریٹ پر لگوا سکتے ہیں۔',
       points: [
         {
           title: 'واضح اور سیدھے ریٹس',
@@ -857,10 +947,10 @@ export const SITE_COPY: Record<Language, SiteCopy> = {
       deskHeading: 'واٹس ایپ اور رابطہ',
       cities: 'شہر: لاہور، کراچی، اسلام آباد اور راولپنڈی',
       hours: 'شیڈول: پیر تا اتوار، صبح 8 سے رات 9 بجے',
-      hotline: 'فون / واٹس ایپ: 1900 842 300 92+',
+      hotline: 'حسنین: 0312-0206065 / 0312-2115046 · پارٹنر: +92 327 3713758',
       whatsappLabel: 'تازہ مارکیٹ ریٹس کے لیے واٹس ایپ کریں',
       support: 'ای میل: dispatch@hacool.pk',
-      copyright: '© 2026 ایچ اے کول اے سی اور فریج سروسز · مالک: حسنین',
+      copyright: '© 2026 ایچ اے کول اے سی اور فریج سروسز · حسنین اور پارٹنر',
       warrantyTag: 'سروس 5,000 روپے · بریزنگ 500/ٹانکا · 90 دن وارنٹی',
     },
   },

@@ -11,6 +11,7 @@ import {
 import { PLAN_TEXT, SERVICE_TEXT } from '../data/localizedCatalog';
 import { SiteCopy } from '../data/translations';
 import { AcUnitType, BookingRecord, Language } from '../types/booking';
+import { playSuccessChime, playSwitchSound, playTapSound } from '../utils/soundEffects';
 
 interface BookingSectionProps {
   language: Language;
@@ -157,6 +158,7 @@ export function BookingSection({
       createdAt: new Date().toISOString(),
     };
 
+    playSuccessChime();
     onCreateBooking(newBooking);
     setConfirmedBooking(newBooking);
     setCustomerName('');
@@ -169,16 +171,15 @@ export function BookingSection({
   };
 
   return (
-    <section id="book-online" className="py-16 lg:py-20 bg-white border-b border-slate-200">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="max-w-2xl mb-10">
-          <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 [text-wrap:balance]">
-            {copy.heading}
-          </h2>
-          <p className="mt-3 text-base text-slate-600 leading-relaxed">
-            {copy.subtext}
-          </p>
-        </div>
+    <div>
+      <div className="max-w-2xl mb-7">
+        <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 [text-wrap:balance]">
+          {copy.heading}
+        </h3>
+        <p className="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
+          {copy.subtext}
+        </p>
+      </div>
 
         {confirmedBooking ? (
           <div className="bg-slate-50 rounded-xl border border-slate-200 p-6 sm:p-8 max-w-3xl">
@@ -255,7 +256,10 @@ export function BookingSection({
                 <div className="inline-flex items-center gap-1 p-1 bg-slate-200/70 rounded-lg">
                   <button
                     type="button"
-                    onClick={() => onModeChange('service')}
+                    onClick={() => {
+                      playSwitchSound();
+                      onModeChange('service');
+                    }}
                     className={`px-4 py-2 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
                       bookingMode === 'service'
                         ? 'bg-white text-slate-900 shadow-xs'
@@ -266,7 +270,10 @@ export function BookingSection({
                   </button>
                   <button
                     type="button"
-                    onClick={() => onModeChange('plan')}
+                    onClick={() => {
+                      playSwitchSound();
+                      onModeChange('plan');
+                    }}
                     className={`px-4 py-2 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
                       bookingMode === 'plan'
                         ? 'bg-white text-slate-900 shadow-xs'
@@ -352,7 +359,10 @@ export function BookingSection({
                     <div className="flex items-center border border-slate-300 rounded-lg overflow-hidden bg-white">
                       <button
                         type="button"
-                        onClick={() => setUnitCount((prev) => Math.max(1, prev - 1))}
+                        onClick={() => {
+                          playTapSound();
+                          setUnitCount((prev) => Math.max(1, prev - 1));
+                        }}
                         aria-label="Decrease unit count"
                         className="px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer"
                       >
@@ -372,7 +382,10 @@ export function BookingSection({
                       />
                       <button
                         type="button"
-                        onClick={() => setUnitCount((prev) => Math.min(20, prev + 1))}
+                        onClick={() => {
+                          playTapSound();
+                          setUnitCount((prev) => Math.min(20, prev + 1));
+                        }}
                         aria-label="Increase unit count"
                         className="px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer"
                       >
@@ -390,7 +403,10 @@ export function BookingSection({
                     <div className="flex items-center border border-slate-300 rounded-lg overflow-hidden bg-white">
                       <button
                         type="button"
-                        onClick={() => setBrazingJoints((prev) => Math.max(0, prev - 1))}
+                        onClick={() => {
+                          playTapSound();
+                          setBrazingJoints((prev) => Math.max(0, prev - 1));
+                        }}
                         aria-label="Decrease brazing joints"
                         className="px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer"
                       >
@@ -410,7 +426,10 @@ export function BookingSection({
                       />
                       <button
                         type="button"
-                        onClick={() => setBrazingJoints((prev) => Math.min(20, prev + 1))}
+                        onClick={() => {
+                          playTapSound();
+                          setBrazingJoints((prev) => Math.min(20, prev + 1));
+                        }}
                         aria-label="Increase brazing joints"
                         className="px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-100 cursor-pointer"
                       >
@@ -449,7 +468,10 @@ export function BookingSection({
                         <button
                           key={slot}
                           type="button"
-                          onClick={() => setTimeSlot(slot)}
+                          onClick={() => {
+                            playTapSound();
+                            setTimeSlot(slot);
+                          }}
                           className={`flex items-center justify-between px-3.5 py-2.5 text-xs font-mono tabular-nums rounded-lg border text-left transition-colors cursor-pointer ${
                             active
                               ? 'border-sky-700 bg-sky-50 text-sky-900 font-semibold'
@@ -637,7 +659,6 @@ export function BookingSection({
             </aside>
           </div>
         )}
-      </div>
-    </section>
+    </div>
   );
 }
