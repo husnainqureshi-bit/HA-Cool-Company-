@@ -9,6 +9,7 @@ import {
 } from './data/services';
 import { SITE_COPY } from './data/translations';
 import { AcService, BookingRecord, Language, MaintenancePlan } from './types/booking';
+import { AssignmentDisclaimer } from './components/AssignmentDisclaimer';
 import { WelcomeIntro } from './components/WelcomeIntro';
 import { Navbar, NavTarget } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
@@ -17,6 +18,7 @@ import { ServicesSection } from './components/ServicesSection';
 import { RateListSection } from './components/RateListSection';
 import { MaintenancePlansSection } from './components/MaintenancePlansSection';
 import { FoundersDetailsPanel, FoundersPortraitPair } from './components/OwnerSection';
+import { PinnedReviewsSection } from './components/PinnedReviewsSection';
 import { BookingSection } from './components/BookingSection';
 import { Footer } from './components/Footer';
 import { WhatsAppIcon } from './components/WhatsAppIcon';
@@ -34,7 +36,8 @@ function scrollToFolder(target: WorkspaceTab) {
 }
 
 export default function App() {
-  const [showWelcome, setShowWelcome] = useState<boolean>(true);
+  const [showDisclaimer, setShowDisclaimer] = useState<boolean>(true);
+  const [showWelcome, setShowWelcome] = useState<boolean>(false);
   const [visitorName, setVisitorName] = useState<string>('');
   const [language, setLanguage] = useState<Language>('en');
   const [openFolder, setOpenFolder] = useState<WorkspaceTab | null>(null);
@@ -94,24 +97,44 @@ export default function App() {
     { id: 'booking', label: copy.bookingDesk.scheduleTab, icon: CalendarCheck2 },
   ];
 
+  const handleDisclaimerContinue = (chosenLanguage: Language) => {
+    setLanguage(chosenLanguage);
+    setShowDisclaimer(false);
+    setShowWelcome(true);
+  };
+
   return (
     <div
       dir={isRtl ? 'rtl' : 'ltr'}
       className="min-h-screen flex flex-col bg-[#F4F7FB] text-slate-900 overflow-x-hidden"
     >
-      <AnimatePresence>
-        {showWelcome && (
-          <WelcomeIntro initialName={visitorName} onComplete={handleWelcomeComplete} />
+      <AnimatePresence mode="wait">
+        {showDisclaimer && (
+          <AssignmentDisclaimer key="disclaimer-gate" onContinue={handleDisclaimerContinue} />
+        )}
+        {!showDisclaimer && showWelcome && (
+          <WelcomeIntro
+            key="welcome-gate"
+            initialName={visitorName}
+            onComplete={handleWelcomeComplete}
+          />
         )}
       </AnimatePresence>
 
-      <Navbar
-        copy={copy.nav}
-        onNavigateTarget={handleNavigateTarget}
-        onBookNowClick={() => openAndScrollTo('booking')}
-      />
+      <motion.div
+        key={showDisclaimer || showWelcome ? 'intro-behind' : 'site-entered'}
+        initial={!showDisclaimer && !showWelcome ? { opacity: 0, y: 14, scale: 0.992 } : false}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.48, ease: [0.16, 1, 0.3, 1] }}
+        className="flex-1 flex flex-col"
+      >
+        <Navbar
+          copy={copy.nav}
+          onNavigateTarget={handleNavigateTarget}
+          onBookNowClick={() => openAndScrollTo('booking')}
+        />
 
-      <main className="flex-1">
+        <main className="flex-1">
         <HeroSection
           language={language}
           visitorName={visitorName}
@@ -130,6 +153,9 @@ export default function App() {
               copy={copy.owner}
               onBookClick={() => openAndScrollTo('booking')}
             />
+
+            {/* Top 3 Pinned Customer Reviews (Karachi) */}
+            <PinnedReviewsSection language={language} />
 
             {/* Lower (Last Mein): Vertical Line Folder Stack */}
             <div className="max-w-4xl mx-auto pt-4 border-t border-slate-200/80">
@@ -306,6 +332,7 @@ export default function App() {
         onNavigateTarget={handleNavigateTarget}
         onBookNowClick={() => openAndScrollTo('booking')}
       />
+      </motion.div>
 
       <div className="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-2">
         <AnimatePresence>

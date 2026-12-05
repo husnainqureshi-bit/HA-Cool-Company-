@@ -345,7 +345,7 @@ export const OUTCOME_TEXT: Record<
         'Hamare double-door fridge ne thandak dena band kar di thi. HA Cool ke technician ne thermostat aur capillary drier saaf brazing ke saath usi dopahar theek kar diya.',
       customerName: 'Ayesha Siddiqui',
       role: 'Homeowner',
-      location: 'Model Town, Lahore',
+      location: 'Gulshan-e-Iqbal Block 13, Karachi',
     },
   },
   ur: {
@@ -363,7 +363,7 @@ export const OUTCOME_TEXT: Record<
         'ہمارے ڈبل ڈور فریج نے ٹھنڈک دینا بند کر دی تھی۔ ایچ اے کول کے ٹیکنیشن نے تھرموسٹیٹ اور کیپلری ڈرائر صاف بریزنگ کے ساتھ اسی دوپہر ٹھیک کر دیا۔',
       customerName: 'عائشہ صدیقی',
       role: 'گھریلو صارف',
-      location: 'ماڈل ٹاؤن، لاہور',
+      location: 'گلشن اقبال بلاک 13، کراچی',
     },
   },
 };

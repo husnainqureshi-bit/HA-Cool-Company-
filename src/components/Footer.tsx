@@ -105,6 +105,7 @@ export function Footer({ copy, navCopy, onNavigateTarget, onBookNowClick }: Foot
 
           <div className="md:col-span-5 space-y-2.5 text-sm">
             <p className="font-semibold text-white">{copy.deskHeading}</p>
+            <p className="text-slate-300 text-xs font-medium">{copy.officeLocation}</p>
             <p className="text-slate-400 text-xs">{copy.cities} · {copy.hours}</p>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1" dir="ltr">
@@ -126,7 +127,13 @@ export function Footer({ copy, navCopy, onNavigateTarget, onBookNowClick }: Foot
               ))}
             </div>
 
-            <p className="text-slate-400 text-xs">{copy.support}</p>
+            <a
+              href="mailto:hacoolofficial20277@gmail.com"
+              onClick={() => playTapSound()}
+              className="inline-block text-sky-300 hover:text-sky-200 text-xs font-medium underline underline-offset-4"
+            >
+              {copy.support}
+            </a>
           </div>
         </div>
 

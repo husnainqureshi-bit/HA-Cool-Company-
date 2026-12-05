@@ -228,6 +228,19 @@ export function FoundersDetailsPanel({ copy, onBookClick }: FoundersDetailsPanel
         ))}
       </div>
 
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 bg-slate-50 border border-slate-200/80 rounded-xl px-3.5 py-2.5">
+        <span>
+          <strong className="text-slate-900">Office &amp; Workshop:</strong> Saddar Karachi, Near Jahangir Park (جہانگیر پارک)
+        </span>
+        <a
+          href="mailto:hacoolofficial20277@gmail.com"
+          onClick={() => playTapSound()}
+          className="font-mono font-semibold text-sky-700 hover:text-sky-800 underline underline-offset-4"
+        >
+          hacoolofficial20277@gmail.com
+        </a>
+      </div>
+
       <div className="flex flex-wrap items-center gap-3 pt-1">
         <button
           type="button"

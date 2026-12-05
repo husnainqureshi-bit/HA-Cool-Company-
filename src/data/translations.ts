@@ -38,6 +38,7 @@ export interface SiteCopy {
     modeCycleBtn: string;
     modeUnitsBtn: string;
     metrics: { label: string; value: string; detail: string }[];
+    trustHighlights: string[];
   };
   coolingShowcase: {
     kicker: string;
@@ -177,6 +178,7 @@ export interface SiteCopy {
     hotline: string;
     whatsappLabel: string;
     support: string;
+    officeLocation: string;
     copyright: string;
     warrantyTag: string;
   };
@@ -207,7 +209,7 @@ export const SITE_COPY: Record<Language, SiteCopy> = {
       scheduleTab: 'Book Service',
     },
     hero: {
-      kicker: 'HA Cool — AC & Refrigerator Regeneration · Pakistan',
+      kicker: 'HA Cool — AC & Refrigerator Regeneration · Only For Karachi',
       kineticTags: [
         'Air Conditioner & DC Inverter Service',
         'Refrigerator & Deep Freezer Care',
@@ -216,21 +218,22 @@ export const SITE_COPY: Record<Language, SiteCopy> = {
       ],
       headline: 'Luxury-grade air conditioner and refrigerator care on your schedule.',
       subtext:
-        'Book AC & refrigerator servicing, copper brazing, gas refilling, or compressor & gasket replacement across Pakistan — confirm exact rates directly on WhatsApp.',
+        'Book AC & refrigerator servicing, copper brazing, gas refilling, or compressor & gasket replacement across Karachi — confirm exact rates directly on WhatsApp.',
       ctaPrimary: 'Schedule a Visit',
       ctaSecondary: 'Check Gas & Part Rates',
-      brandsLabel: 'Servicing AC, Refrigerator & Deep Freezer brands across Pakistan',
+      brandsLabel: 'Servicing AC, Refrigerator & Deep Freezer brands across Karachi',
       imageCaption: 'AC & Refrigerator diagnostics, pressure testing, and clean service guarantee',
       imageSubcaption:
         'Mon–Sun 08:00 AM to 09:00 PM · Confirm exact rates on WhatsApp 0312-0206065',
       modeCycleBtn: 'Live Cooling Loop',
       modeUnitsBtn: 'AC & Fridge Service Details',
       metrics: [
-        { label: 'Air Conditioners', value: 'AC & DC', detail: 'Inverter, Split, Window & Central' },
-        { label: 'Cooling Units', value: 'Fridge', detail: 'Refrigerators & Deep Freezers' },
-        { label: 'Arrival Window', value: '45 min', detail: 'Same-day urban dispatch' },
-        { label: 'Service Warranty', value: '90 days', detail: 'Workmanship guaranteed' },
+        { label: 'Satisfied Customers', value: '5000+', detail: 'Karachi homes & offices' },
+        { label: 'Years Experience', value: '10+', detail: 'AC & Refrigerator specialists' },
+        { label: 'Emergency Support', value: '24/7', detail: 'Rapid dispatch across Karachi' },
+        { label: 'Areas Covered', value: '30+', detail: 'Only For Karachi' },
       ],
+      trustHighlights: ['Same-Day Service', 'No Hidden Charges', '10+ Years Experience'],
     },
     coolingShowcase: {
       kicker: 'AC & Refrigerator Cooling Cycle · Weekly Dispatch Schedule',
@@ -319,7 +322,7 @@ export const SITE_COPY: Record<Language, SiteCopy> = {
       partnerName: 'Aleesh Khan',
       partnerRole: 'Operations & Technical Partner',
       heading: 'Honest diagnostics, clean workmanship, and confirmed WhatsApp quotes.',
-      bio: 'We founded HA Cool together so families and offices across Pakistan get reliable AC and Refrigerator care with clear inspection before any work begins. You can bring your own refrigerant cylinder or confirm live market part rates directly with us.',
+      bio: 'We founded HA Cool together in Karachi so families and offices get reliable AC and Refrigerator care with clear inspection before any work begins. You can bring your own refrigerant cylinder or confirm live market part rates directly with us.',
       points: [
         {
           title: 'Confirmed Before Work',
@@ -360,7 +363,7 @@ export const SITE_COPY: Record<Language, SiteCopy> = {
       notes: 'Full Complaint / Appliance Issue Details',
       notesPlaceholder:
         'Describe the exact problem — e.g. Dawlance double-door fridge not cooling in lower compartment, or Gree 1.5-ton inverter leaking water & showing E6.',
-      addressPlaceholder: 'House / Flat No., Street, Sector / Block, City',
+      addressPlaceholder: 'House / Flat No., Street, Block / Area, Karachi',
       cancelNote: 'Final confirmation happens once you send your order message to WhatsApp.',
       confirmBtn: 'Submit Service Order',
       summaryTitle: 'Order Estimate Summary',
@@ -407,16 +410,17 @@ export const SITE_COPY: Record<Language, SiteCopy> = {
     },
     footer: {
       tagline:
-        'HA Cool — Air Conditioner & Refrigerator servicing, brazing, gas refilling, and spare parts replacement across Pakistan.',
+        'HA Cool — Air Conditioner & Refrigerator servicing, brazing, gas refilling, and spare parts replacement. Only For Karachi.',
       navHeading: 'Navigation',
       deskHeading: 'Dispatch & WhatsApp',
-      cities: 'Cities: Lahore, Karachi, Islamabad & Rawalpindi',
+      cities: 'Cities: Only For Karachi',
       hours: 'Schedule: Mon–Sun, 08:00 AM – 09:00 PM',
       hotline: 'Husnain: 0312-0206065 / 0312-2115046 · Aleesh Khan: +92 327 3713758',
       whatsappLabel: 'Message on WhatsApp for Live Market Rates',
-      support: 'Support: dispatch@hacool.pk',
+      support: 'Gmail: hacoolofficial20277@gmail.com',
+      officeLocation: 'Office & Workshop Location: Saddar Karachi, Near Jahangir Park',
       copyright: '© 2026 HA Cool AC & Refrigerator Services · Husnain & Aleesh Khan',
-      warrantyTag: 'AC & Refrigerator Specialist · 90-Day Workmanship Warranty',
+      warrantyTag: 'Same-Day Service · No Hidden Charges · 10+ Years Experience',
     },
   },
 
@@ -444,7 +448,7 @@ export const SITE_COPY: Record<Language, SiteCopy> = {
       scheduleTab: 'Service Book Karein',
     },
     hero: {
-      kicker: 'HA Cool — AC aur Refrigerator Regeneration · Pakistan',
+      kicker: 'HA Cool — AC aur Refrigerator Regeneration · Only For Karachi',
       kineticTags: [
         'Air Conditioner aur DC Inverter Service',
         'Refrigerator aur Deep Freezer Service',
@@ -453,21 +457,22 @@ export const SITE_COPY: Record<Language, SiteCopy> = {
       ],
       headline: 'Apne AC aur Refrigerator ki premium service aur repairing online book karein.',
       subtext:
-        'AC aur Fridge service, copper brazing, gas refilling, naya chamber/compressor ya annual plan book karein — aaj ke confirm rates seedha WhatsApp par maloom karein.',
+        'Karachi bhar mein AC aur Fridge service, copper brazing, gas refilling, naya chamber/compressor ya annual plan book karein — aaj ke confirm rates seedha WhatsApp par maloom karein.',
       ctaPrimary: 'Visit Schedule Karein',
       ctaSecondary: 'Gas & Parts Rates Dekhein',
-      brandsLabel: 'Pakistan ke tamam mashoor AC, Fridge aur Deep Freezer brands ki service',
+      brandsLabel: 'Karachi ke tamam mashoor AC, Fridge aur Deep Freezer brands ki service',
       imageCaption: 'AC aur Refrigerator cooling check, pressure testing aur saaf kaam',
       imageSubcaption:
         'Peer se Itwar subah 8 se raat 9 · Confirm rates ke liye WhatsApp 0312-0206065',
       modeCycleBtn: 'Live Cooling Loop',
       modeUnitsBtn: 'AC & Fridge Service Details',
       metrics: [
-        { label: 'Air Conditioners', value: 'AC & DC', detail: 'Inverter, Split, Window & Central' },
-        { label: 'Cooling Units', value: 'Fridge', detail: 'Refrigerators & Deep Freezers' },
-        { label: 'Pohnchne Ka Waqt', value: '45 min', detail: 'Lahore, Karachi & Islamabad' },
-        { label: 'Kaam Ki Warranty', value: '90 days', detail: 'Mukammal zimmedari ke saath' },
+        { label: 'Satisfied Customers', value: '5000+', detail: 'Karachi ke ghar aur offices' },
+        { label: 'Years Experience', value: '10+', detail: 'AC aur Refrigerator ka tajurba' },
+        { label: 'Emergency Support', value: '24/7', detail: 'Karachi mein har waqt madad' },
+        { label: 'Areas Covered', value: '30+', detail: 'Only For Karachi' },
       ],
+      trustHighlights: ['Same-Day Service', 'No Hidden Charges', '10+ Years Experience'],
     },
     coolingShowcase: {
       kicker: 'AC aur Refrigerator Cooling Cycle · Weekly Schedule',
@@ -597,7 +602,7 @@ export const SITE_COPY: Record<Language, SiteCopy> = {
       notes: 'Apni Mukammal Complain / Masle Ki Tafseel Likhein',
       notesPlaceholder:
         'Apna masla tafseel se likhein — Maslan: Dawlance double-door fridge neeche cooling nahi kar raha ya Gree 1.5 ton inverter pani tapka raha hai aur E6 error de raha hai.',
-      addressPlaceholder: 'Ghar / Flat No., Gali, Sector / Block, Shehar',
+      addressPlaceholder: 'Ghar / Flat No., Gali, Block / Area, Karachi',
       cancelNote: 'Order submit karne ke baad Admin WhatsApp par bhejna lazmi hai tab hi confirm hoga.',
       confirmBtn: 'Order Submit Karein',
       summaryTitle: 'Andaazan Bill (Estimate)',
@@ -644,16 +649,17 @@ export const SITE_COPY: Record<Language, SiteCopy> = {
     },
     footer: {
       tagline:
-        'HA Cool — Pakistan bhar mein AC aur Refrigerator servicing, brazing, gas refilling aur spare parts replacement.',
+        'HA Cool — Only For Karachi mein AC aur Refrigerator servicing, brazing, gas refilling aur spare parts replacement.',
       navHeading: 'Links',
       deskHeading: 'WhatsApp & Rabta',
-      cities: 'Shehar: Lahore, Karachi, Islamabad aur Rawalpindi',
+      cities: 'Cities: Only For Karachi',
       hours: 'Schedule: Peer se Itwar, Subah 8 se Raat 9 baje',
       hotline: 'Husnain: 0312-0206065 / 0312-2115046 · Aleesh Khan: +92 327 3713758',
       whatsappLabel: 'Taza Market Rates Ke Liye WhatsApp Karein',
-      support: 'Email: dispatch@hacool.pk',
+      support: 'Gmail: hacoolofficial20277@gmail.com',
+      officeLocation: 'Office & Workshop Location: Saddar Karachi, Near Jahangir Park',
       copyright: '© 2026 HA Cool AC & Refrigerator Services · Husnain & Aleesh Khan',
-      warrantyTag: 'AC aur Fridge Specialist · 90 Din Workmanship Warranty',
+      warrantyTag: 'Same-Day Service · No Hidden Charges · 10+ Years Experience',
     },
   },
 
@@ -681,7 +687,7 @@ export const SITE_COPY: Record<Language, SiteCopy> = {
       scheduleTab: 'سروس وزٹ بُک کریں',
     },
     hero: {
-      kicker: 'ایچ اے کول — اے سی اور ریفریجریٹر ری جنریشن · پاکستان',
+      kicker: 'ایچ اے کول — اے سی اور ریفریجریٹر ری جنریشن · صرف کراچی (Only For Karachi)',
       kineticTags: [
         'ایئر کنڈیشنر اور ڈی سی انورٹر سروس',
         'فریج اور ڈیپ فریزر کی مکمل مرمت',
@@ -690,21 +696,22 @@ export const SITE_COPY: Record<Language, SiteCopy> = {
       ],
       headline: 'اے سی اور فریج کی معیاری اور پریمیم سروس اب اپنے وقت پر بُک کریں۔',
       subtext:
-        'اے سی اور فریج سروس، کاپر بریزنگ، گیس ری فلنگ، نیا چیمبر/کمپریسر یا سالانہ پلان بُک کریں — آج کے کنفرم ریٹس براہِ راست واٹس ایپ پر معلوم کریں۔',
+        'صرف کراچی میں اے سی اور فریج سروس، کاپر بریزنگ، گیس ری فلنگ، نیا چیمبر/کمپریسر یا سالانہ پلان بُک کریں — آج کے کنفرم ریٹس براہِ راست واٹس ایپ پر معلوم کریں۔',
       ctaPrimary: 'وزٹ شیڈول کریں',
       ctaSecondary: 'گیس اور پارٹس ریٹس دیکھیں',
-      brandsLabel: 'پاکستان کے تمام مشہور اے سی، فریج اور ڈیپ فریزر برانڈز کی سروس',
+      brandsLabel: 'کراچی بھر میں تمام مشہور اے سی، فریج اور ڈیپ فریزر برانڈز کی سروس',
       imageCaption: 'اے سی اور فریج کولنگ چیک، پریشر ٹیسٹنگ اور صاف ستھرا کام',
       imageSubcaption:
         'پیر تا اتوار صبح 8 سے رات 9 · کنفرم ریٹس کے لیے واٹس ایپ 0312-0206065',
       modeCycleBtn: 'لائیو کولنگ لوپ',
       modeUnitsBtn: 'اے سی اور فریج سروس تفصیل',
       metrics: [
-        { label: 'ایئر کنڈیشنرز', value: 'AC & DC', detail: 'انورٹر، اسپلٹ، ونڈو اور سینٹرل' },
-        { label: 'کولنگ یونٹس', value: 'Fridge', detail: 'فریج اور ڈیپ فریزر سروس' },
-        { label: 'پہنچنے کا وقت', value: '45 منٹ', detail: 'لاہور، کراچی اور اسلام آباد' },
-        { label: 'کام کی وارنٹی', value: '90 دن', detail: 'مکمل ذمہ داری کے ساتھ' },
+        { label: 'مطمئن صارفین', value: '5000+', detail: 'کراچی کے گھر اور دفاتر' },
+        { label: 'سالہ تجربہ', value: '10+', detail: 'اے سی اور فریج کے ماہرین' },
+        { label: 'ایمرجنسی سپورٹ', value: '24/7', detail: 'کراچی میں ہر وقت سروس' },
+        { label: 'علاقوں میں سروس', value: '30+', detail: 'صرف کراچی (Only For Karachi)' },
       ],
+      trustHighlights: ['اسی دن سروس (Same-Day)', 'کوئی پوشیدہ چارج نہیں', '10+ سال کا تجربہ'],
     },
     coolingShowcase: {
       kicker: 'اے سی اور فریج کولنگ سائیکل · ہفتہ وار شیڈول',
@@ -834,7 +841,7 @@ export const SITE_COPY: Record<Language, SiteCopy> = {
       notes: 'اپنی مکمل شکایت / مسئلے کی تفصیل لکھیں',
       notesPlaceholder:
         'مثال: ڈاولینس ڈبل ڈور فریج نیچے کولنگ نہیں کر رہا یا گری 1.5 ٹن انورٹر پانی ٹپکا رہا ہے اور E6 ایرر دے رہا ہے۔',
-      addressPlaceholder: 'مکان / فلیٹ نمبر، گلی، سیکٹر / بلاک، شہر',
+      addressPlaceholder: 'مکان / فلیٹ نمبر، گلی، بلاک / علاقہ، کراچی',
       cancelNote: 'آرڈر جمع کرانے کے بعد ایڈمن واٹس ایپ پر بھیجنا لازمی ہے، ورنہ آرڈر کنفرم نہیں ہوگا۔',
       confirmBtn: 'سروس آرڈر جمع کرائیں',
       summaryTitle: 'اندازاً بل',
@@ -881,16 +888,17 @@ export const SITE_COPY: Record<Language, SiteCopy> = {
     },
     footer: {
       tagline:
-        'ایچ اے کول — پاکستان بھر میں اے سی اور فریج سروسنگ، بریزنگ، گیس ری فلنگ اور اسپیئر پارٹس کی تبدیلی۔',
+        'ایچ اے کول — صرف کراچی (Only For Karachi) میں اے سی اور فریج سروسنگ، بریزنگ، گیس ری فلنگ اور اسپیئر پارٹس کی تبدیلی۔',
       navHeading: 'لنکس',
       deskHeading: 'واٹس ایپ اور رابطہ',
-      cities: 'شہر: لاہور، کراچی، اسلام آباد اور راولپنڈی',
+      cities: 'شہر: صرف کراچی (Only For Karachi)',
       hours: 'شیڈول: پیر تا اتوار، صبح 8 سے رات 9 بجے',
       hotline: 'حسنین: 0312-0206065 / 0312-2115046 · علیش خان: +92 327 3713758',
       whatsappLabel: 'تازہ مارکیٹ ریٹس کے لیے واٹس ایپ کریں',
-      support: 'ای میل: dispatch@hacool.pk',
+      support: 'ای میل (Gmail): hacoolofficial20277@gmail.com',
+      officeLocation: 'آفس اور ورکشاپ: صدر کراچی، نزدیک جہانگیر پارک',
       copyright: '© 2026 ایچ اے کول اے سی اور فریج سروسز · حسنین اور علیش خان',
-      warrantyTag: 'اے سی اور فریج ماہرین · 90 دن وارنٹی',
+      warrantyTag: 'اسی دن سروس · کوئی پوشیدہ چارج نہیں · 10+ سال کا تجربہ',
     },
   },
 };

@@ -538,6 +538,6 @@ export const CUSTOMER_OUTCOMES: CustomerOutcome[] = [
     outcome: 'Restored refrigerator cooling & door seal in 85 minutes',
     customerName: 'Ayesha Siddiqui',
     role: 'Homeowner',
-    location: 'Model Town, Lahore',
+    location: 'Gulshan-e-Iqbal Block 13, Karachi',
   },
 ];

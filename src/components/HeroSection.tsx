@@ -6,6 +6,7 @@ import { SiteCopy } from '../data/translations';
 import { Language } from '../types/booking';
 import { CoolingLoopVisual } from './CoolingLoopVisual';
 import { HeroAmbientBackdrop } from './HeroAmbientBackdrop';
+import { MetricsPipeBackdrop } from './MetricsPipeBackdrop';
 import { playSwitchSound, playTapSound } from '../utils/soundEffects';
 
 interface HeroSectionProps {
@@ -401,25 +402,46 @@ export function HeroSection({
           </div>
         </div>
 
-        <div className="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-4 border-t border-slate-800/80 pt-5">
-          {copy.metrics.map((item, idx) => (
-            <motion.div
-              key={item.label}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.28, delay: 0.06 * idx }}
-              whileHover={{ y: -2 }}
-              className="px-2 py-1 rounded-lg transition-colors hover:bg-slate-900/45"
-            >
-              <p className="font-mono tabular-nums text-xl sm:text-2xl font-semibold text-white">
-                {item.value}
-              </p>
-              <p className="text-xs sm:text-sm font-semibold text-sky-300 mt-0.5">
-                {item.label}
-              </p>
-              <p className="text-xs text-slate-400">{item.detail}</p>
-            </motion.div>
-          ))}
+        <div className="relative mt-6 border-t border-slate-800/80 pt-6 pb-3 px-2.5 sm:px-4 rounded-2xl overflow-hidden bg-[#091121]/65">
+          <MetricsPipeBackdrop />
+
+          <div className="relative z-10 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            {copy.metrics.map((item, idx) => (
+              <motion.div
+                key={item.label}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.28, delay: 0.06 * idx }}
+                whileHover={{ y: -2 }}
+                className="relative px-3 py-2.5 sm:px-3.5 sm:py-3 rounded-xl bg-[#0F1930]/75 border border-sky-400/15 hover:border-sky-400/40 shadow-xs transition-colors"
+              >
+                <span
+                  aria-hidden="true"
+                  className="block w-8 h-0.5 rounded-full bg-gradient-to-r from-sky-400/80 to-cyan-200/40 mb-2"
+                />
+                <p className="font-mono tabular-nums text-xl sm:text-2xl font-semibold text-white">
+                  {item.value}
+                </p>
+                <p className="text-xs sm:text-sm font-semibold text-sky-300 mt-0.5">
+                  {item.label}
+                </p>
+                <p className="text-xs text-slate-300/90">{item.detail}</p>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* 3 Clean Trust Highlights */}
+          <div className="relative z-10 mt-3.5 pt-3 border-t border-slate-800/70 flex flex-wrap items-center justify-center sm:justify-between gap-2.5 text-xs font-medium text-sky-200/95">
+            {copy.trustHighlights.map((highlight) => (
+              <span
+                key={highlight}
+                className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#0F1930]/80 border border-sky-400/20"
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" aria-hidden="true" />
+                <span>{highlight}</span>
+              </span>
+            ))}
+          </div>
         </div>
       </div>
     </section>
